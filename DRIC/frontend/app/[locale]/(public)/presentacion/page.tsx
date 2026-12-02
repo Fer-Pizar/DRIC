@@ -272,10 +272,12 @@ export default async function PresentacionPage({ params }: Props) {
                   <StaffBlock
                     title={copy.agreementsTeamTitle}
                     people={copy.agreementsTeamPeople}
+                    compactDesktopTitle
                   />
                   <StaffBlock
                     title={copy.projectsTeamTitle}
                     people={copy.projectsTeamPeople}
+                    compactDesktopTitle
                   />
                 </div>
 
@@ -421,10 +423,10 @@ function InfoCard({ title, text, color }: { title: string; text: string; color: 
   );
 }
 
-function StaffBlock({ title, people }: { title: string; people: string[] }) {
+function StaffBlock({ title, people, compactDesktopTitle = false }: { title: string; people: string[]; compactDesktopTitle?: boolean }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-5 md:rounded-3xl md:p-6">
-      <p className="break-words text-xs font-black uppercase leading-relaxed tracking-[0.14em] text-cyan-300 sm:text-sm sm:tracking-[0.18em]">{title}</p>
+      <p className={`break-words text-xs font-black uppercase leading-relaxed tracking-[0.14em] text-cyan-300 sm:text-sm sm:tracking-[0.18em] ${compactDesktopTitle ? "xl:pointer-fine:text-[13px]" : ""}`}>{title}</p>
       <ul className="mt-4 space-y-2 text-sm leading-7 text-white/68">
         {people.map((person) => (
           <li key={person} className="break-words">• {person}</li>
