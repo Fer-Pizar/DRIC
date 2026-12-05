@@ -87,7 +87,16 @@
         .media-editor-stage { aspect-ratio: 1 / 1; background: #fff; height: auto; max-height: none; max-width: none; overflow: hidden; position: relative; touch-action: none; width: min(calc(100vw - 72px), calc(100vh - 250px), 720px); }
         .media-editor-stage img { left: 50%; max-width: none; position: absolute; top: 50%; transform-origin: center; user-select: none; -webkit-user-drag: none; }
         .media-editor-stage::after { display: none; }
-        .media-editor-frame { border: 6px solid #ff2b93; inset: 0; pointer-events: none; position: absolute; z-index: 4; }
+        .media-editor-frame { border: 2px solid #ff2b93; box-shadow: 0 0 0 999px rgba(0,0,0,.45); cursor: move; position: absolute; z-index: 4; }
+        .media-editor-handle { background: #fff; border: 1px solid #ff2b93; height: 14px; padding: 0; position: absolute; width: 14px; }
+        .media-editor-handle[data-resize="nw"] { cursor: nwse-resize; left: -7px; top: -7px; }
+        .media-editor-handle[data-resize="n"] { cursor: ns-resize; left: calc(50% - 7px); top: -7px; }
+        .media-editor-handle[data-resize="ne"] { cursor: nesw-resize; right: -7px; top: -7px; }
+        .media-editor-handle[data-resize="e"] { cursor: ew-resize; right: -7px; top: calc(50% - 7px); }
+        .media-editor-handle[data-resize="se"] { bottom: -7px; cursor: nwse-resize; right: -7px; }
+        .media-editor-handle[data-resize="s"] { bottom: -7px; cursor: ns-resize; left: calc(50% - 7px); }
+        .media-editor-handle[data-resize="sw"] { bottom: -7px; cursor: nesw-resize; left: -7px; }
+        .media-editor-handle[data-resize="w"] { cursor: ew-resize; left: -7px; top: calc(50% - 7px); }
         .media-editor-controls { align-items: center; display: grid; gap: 18px; grid-template-columns: auto minmax(220px, 560px) auto; justify-content: center; padding: 20px 28px 10px; }
         .media-editor-controls span { color: #cbd5e1; font-size: 28px; line-height: 1; }
         .media-editor-controls input { accent-color: #ff2b93; width: 100%; }
@@ -255,7 +264,7 @@
                                     <span class="hint">Solo este campo permite @ y caracteres propios de un correo.</span>
                                     @error('memberships.'.$index.'.extra_info_email')<span class="field-error">{{ $message }}</span>@enderror
                                 </label>
-                                <label class="full image-card @if (empty($membership['image'])) is-empty @endif" data-image-card data-crop-aspect="1" data-crop-label="Marco cuadrado 1:1 para logo de membresía. Puedes dejar aire blanco para que el logo completo se vea.">
+                                <label class="full image-card @if (empty($membership['image'])) is-empty @endif" data-image-card data-crop-aspect="1" data-crop-label="Arrastra los bordes o las esquinas para recortar el logo libremente.">
                                     <button class="btn btn-undo undo-floating" type="button" data-image-undo data-undo-card disabled title="Deshacer último cambio de imagen" aria-label="Deshacer último cambio de imagen">↶</button>
                                     Imagen
                                     <div class="preview" data-image-preview>
@@ -264,11 +273,11 @@
                                         @else
                                             <span class="preview-empty" data-preview-empty>Sin logo seleccionado.</span>
                                         @endif
-                                        <span class="preview-ruler">1:1 logo</span>
+                                        <span class="preview-ruler">Recorte libre</span>
                                         <button class="btn-image-remove" type="button" data-remove-image aria-label="Quitar imagen actual">×</button>
                                     </div>
                                     <input type="file" data-name="image" name="memberships[{{ $index }}][image]" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-image-input>
-                                    <span class="hint">Solo JPG o PNG. Tamaño máximo: 10 MB. Haz clic en el logo para ajustarlo dentro del marco cuadrado.</span>
+                                    <span class="hint">Solo JPG o PNG. Tamaño máximo: 10 MB. Haz clic en el logo para recortarlo arrastrando los bordes.</span>
                                     @error('memberships.'.$index.'.image')<span class="field-error">{{ $message }}</span>@enderror
                                 </label>
                             </div>
@@ -341,7 +350,7 @@
                 <label class="pador-field">Texto de información extra en español<textarea data-name="pador_text_es"></textarea><span class="hint">Este texto se muestra dentro de la tarjeta cuando el interruptor está activo.</span></label>
                 <label class="pador-field">Texto de información extra en inglés<textarea data-name="pador_text_en"></textarea><span class="hint">Si se deja vacío, se usará el texto en español.</span></label>
                 <label class="pador-field full">Correo de contacto<input type="text" data-name="extra_info_email" value="" placeholder="dric@umss.edu.bo"><span class="hint">Solo este campo permite @ y caracteres propios de un correo.</span></label>
-                <label class="full image-card is-empty" data-image-card data-crop-aspect="1" data-crop-label="Marco cuadrado 1:1 para logo de membresía. Puedes dejar aire blanco para que el logo completo se vea."><button class="btn btn-undo undo-floating" type="button" data-image-undo data-undo-card disabled title="Deshacer último cambio de imagen" aria-label="Deshacer último cambio de imagen">↶</button>Imagen<div class="preview" data-image-preview><span class="preview-empty" data-preview-empty>Sin logo seleccionado.</span><span class="preview-ruler">1:1 logo</span><button class="btn-image-remove" type="button" data-remove-image aria-label="Quitar imagen actual">×</button></div><input type="file" data-name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-image-input><span class="hint">Solo JPG o PNG. Tamaño máximo: 10 MB. Haz clic en el logo para ajustarlo dentro del marco cuadrado.</span></label>
+                <label class="full image-card is-empty" data-image-card data-crop-aspect="1" data-crop-label="Arrastra los bordes o las esquinas para recortar el logo libremente."><button class="btn btn-undo undo-floating" type="button" data-image-undo data-undo-card disabled title="Deshacer último cambio de imagen" aria-label="Deshacer último cambio de imagen">↶</button>Imagen<div class="preview" data-image-preview><span class="preview-empty" data-preview-empty>Sin logo seleccionado.</span><span class="preview-ruler">Recorte libre</span><button class="btn-image-remove" type="button" data-remove-image aria-label="Quitar imagen actual">×</button></div><input type="file" data-name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-image-input><span class="hint">Solo JPG o PNG. Tamaño máximo: 10 MB. Haz clic en el logo para recortarlo arrastrando los bordes.</span></label>
             </div>
         </div>
     </template>
@@ -357,7 +366,16 @@
         <div class="media-editor-workspace">
             <div class="media-editor-stage" id="media-editor-stage">
                 <img id="media-editor-image" alt="Vista previa del encuadre">
-                <div class="media-editor-frame" aria-hidden="true"></div>
+                <div class="media-editor-frame" id="media-editor-frame">
+                    <button type="button" class="media-editor-handle" data-resize="nw" aria-label="Esquina superior izquierda"></button>
+                    <button type="button" class="media-editor-handle" data-resize="n" aria-label="Borde superior"></button>
+                    <button type="button" class="media-editor-handle" data-resize="ne" aria-label="Esquina superior derecha"></button>
+                    <button type="button" class="media-editor-handle" data-resize="e" aria-label="Borde derecho"></button>
+                    <button type="button" class="media-editor-handle" data-resize="se" aria-label="Esquina inferior derecha"></button>
+                    <button type="button" class="media-editor-handle" data-resize="s" aria-label="Borde inferior"></button>
+                    <button type="button" class="media-editor-handle" data-resize="sw" aria-label="Esquina inferior izquierda"></button>
+                    <button type="button" class="media-editor-handle" data-resize="w" aria-label="Borde izquierdo"></button>
+                </div>
             </div>
         </div>
         <div class="media-editor-controls">
@@ -383,6 +401,7 @@
         const mediaEditorModal = document.getElementById("media-editor-modal");
         const mediaEditorStage = document.getElementById("media-editor-stage");
         const mediaEditorImage = document.getElementById("media-editor-image");
+        const mediaEditorFrame = document.getElementById("media-editor-frame");
         const mediaEditorZoom = document.getElementById("media-editor-zoom");
         const mediaEditorClose = document.getElementById("media-editor-close");
         const mediaEditorApply = document.getElementById("media-editor-apply");
@@ -398,6 +417,8 @@
             dragging: false,
             pointerX: 0,
             pointerY: 0,
+            crop: { x: 0, y: 0, width: 1, height: 1 },
+            dragMode: "",
         };
 
         function ensureLiveError(field) {
@@ -792,6 +813,11 @@
             mediaEditorImage.style.width = `${mediaEditorState.naturalWidth * mediaEditorState.baseScale * mediaEditorState.zoom}px`;
             mediaEditorImage.style.height = `${mediaEditorState.naturalHeight * mediaEditorState.baseScale * mediaEditorState.zoom}px`;
             mediaEditorImage.style.transform = `translate(calc(-50% + ${mediaEditorState.offsetX}px), calc(-50% + ${mediaEditorState.offsetY}px))`;
+            const crop = mediaEditorState.crop;
+            mediaEditorFrame.style.left = `${crop.x * 100}%`;
+            mediaEditorFrame.style.top = `${crop.y * 100}%`;
+            mediaEditorFrame.style.width = `${crop.width * 100}%`;
+            mediaEditorFrame.style.height = `${crop.height * 100}%`;
         }
 
         function resetMediaEditorPosition() {
@@ -805,6 +831,9 @@
             mediaEditorState.offsetX = 0;
             mediaEditorState.offsetY = 0;
             mediaEditorZoom.value = "1";
+            const width = mediaEditorState.naturalWidth * mediaEditorState.baseScale / stageWidth;
+            const height = mediaEditorState.naturalHeight * mediaEditorState.baseScale / stageHeight;
+            mediaEditorState.crop = { x: (1 - width) / 2, y: (1 - height) / 2, width, height };
             renderMediaEditor();
         }
 
@@ -829,7 +858,7 @@
 
         function croppedFileName(fileName) {
             const base = String(fileName || "membership-logo").replace(/\.[^.]+$/, "");
-            return `${base}-encuadrado.jpg`;
+            return `${base}-encuadrado.png`;
         }
 
         function applyMediaEditor() {
@@ -837,27 +866,27 @@
             if (!row || !mediaEditorState.naturalWidth || !mediaEditorState.naturalHeight) return;
             mediaEditorError.textContent = "";
 
-            const card = row.querySelector("[data-image-card]");
-            const aspect = Number(card?.dataset.cropAspect || 1);
-            const outputWidth = 1200;
-            const outputHeight = Math.round(outputWidth / aspect);
             const stageWidth = mediaEditorStage.clientWidth;
             const stageHeight = mediaEditorStage.clientHeight;
+            const crop = mediaEditorState.crop;
+            const cropWidth = crop.width * stageWidth;
+            const cropHeight = crop.height * stageHeight;
             const scale = mediaEditorState.baseScale * mediaEditorState.zoom;
-            const outputScaleX = outputWidth / stageWidth;
-            const outputScaleY = outputHeight / stageHeight;
+            const outputScale = Math.min(1 / scale, 1200 / Math.max(cropWidth, cropHeight));
+            const outputWidth = Math.max(1, Math.round(cropWidth * outputScale));
+            const outputHeight = Math.max(1, Math.round(cropHeight * outputScale));
+            const outputScaleX = outputWidth / cropWidth;
+            const outputScaleY = outputHeight / cropHeight;
             const drawWidth = mediaEditorState.naturalWidth * scale * outputScaleX;
             const drawHeight = mediaEditorState.naturalHeight * scale * outputScaleY;
-            const drawX = (outputWidth - drawWidth) / 2 + mediaEditorState.offsetX * outputScaleX;
-            const drawY = (outputHeight - drawHeight) / 2 + mediaEditorState.offsetY * outputScaleY;
+            const drawX = ((stageWidth - mediaEditorState.naturalWidth * scale) / 2 + mediaEditorState.offsetX - crop.x * stageWidth) * outputScaleX;
+            const drawY = ((stageHeight - mediaEditorState.naturalHeight * scale) / 2 + mediaEditorState.offsetY - crop.y * stageHeight) * outputScaleY;
             const canvas = document.createElement("canvas");
             canvas.width = outputWidth;
             canvas.height = outputHeight;
 
             try {
                 const context = canvas.getContext("2d");
-                context.fillStyle = "#ffffff";
-                context.fillRect(0, 0, outputWidth, outputHeight);
                 context.drawImage(mediaEditorImage, drawX, drawY, drawWidth, drawHeight);
             } catch (error) {
                 mediaEditorError.textContent = "No se pudo editar esta imagen desde el navegador. Sube el archivo original para ajustarla.";
@@ -868,7 +897,7 @@
                 if (!blob) return;
                 const input = row.querySelector("[data-image-input]");
                 const removeInput = row.querySelector("[data-remove-image-input]");
-                const file = new File([blob], croppedFileName(input?.files?.[0]?.name || "membership-logo.jpg"), { type: "image/jpeg" });
+                const file = new File([blob], croppedFileName(input?.files?.[0]?.name || "membership-logo.png"), { type: "image/png" });
                 const transfer = new DataTransfer();
 
                 transfer.items.add(file);
@@ -876,7 +905,7 @@
                 if (removeInput) removeInput.value = "0";
                 showSelectedImage(row, file);
                 closeMediaEditor();
-            }, "image/jpeg", 0.92);
+            }, "image/png");
         }
 
         function setRestoreMembershipState() {
@@ -1102,15 +1131,44 @@
             renderMediaEditor();
         });
         mediaEditorStage.addEventListener("pointerdown", (event) => {
+            if (!mediaEditorState.naturalWidth || !mediaEditorState.naturalHeight || event.button !== 0) return;
+            event.preventDefault();
             mediaEditorState.dragging = true;
+            mediaEditorState.dragMode = event.target.closest("[data-resize]")?.dataset.resize || (event.target.closest(".media-editor-frame") ? "move" : "pan");
             mediaEditorState.pointerX = event.clientX;
             mediaEditorState.pointerY = event.clientY;
             mediaEditorStage.setPointerCapture(event.pointerId);
         });
         mediaEditorStage.addEventListener("pointermove", (event) => {
             if (!mediaEditorState.dragging) return;
-            mediaEditorState.offsetX += event.clientX - mediaEditorState.pointerX;
-            mediaEditorState.offsetY += event.clientY - mediaEditorState.pointerY;
+            const dx = event.clientX - mediaEditorState.pointerX;
+            const dy = event.clientY - mediaEditorState.pointerY;
+            const mode = mediaEditorState.dragMode;
+            const crop = mediaEditorState.crop;
+            const stageWidth = mediaEditorStage.clientWidth;
+            const stageHeight = mediaEditorStage.clientHeight;
+            const minWidth = Math.min(32 / stageWidth, crop.width);
+            const minHeight = Math.min(32 / stageHeight, crop.height);
+            if (mode === "pan") {
+                mediaEditorState.offsetX += dx;
+                mediaEditorState.offsetY += dy;
+            } else if (mode === "move") {
+                crop.x = Math.max(0, Math.min(1 - crop.width, crop.x + dx / stageWidth));
+                crop.y = Math.max(0, Math.min(1 - crop.height, crop.y + dy / stageHeight));
+            } else {
+                if (mode.includes("w")) {
+                    const right = crop.x + crop.width;
+                    crop.x = Math.max(0, Math.min(right - minWidth, crop.x + dx / stageWidth));
+                    crop.width = right - crop.x;
+                }
+                if (mode.includes("e")) crop.width = Math.max(minWidth, Math.min(1 - crop.x, crop.width + dx / stageWidth));
+                if (mode.includes("n")) {
+                    const bottom = crop.y + crop.height;
+                    crop.y = Math.max(0, Math.min(bottom - minHeight, crop.y + dy / stageHeight));
+                    crop.height = bottom - crop.y;
+                }
+                if (mode.includes("s")) crop.height = Math.max(minHeight, Math.min(1 - crop.y, crop.height + dy / stageHeight));
+            }
             mediaEditorState.pointerX = event.clientX;
             mediaEditorState.pointerY = event.clientY;
             renderMediaEditor();

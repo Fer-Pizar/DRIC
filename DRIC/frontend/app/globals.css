@@ -2520,6 +2520,61 @@ html[data-theme="light"] .dric-memberships-hero-glow {
   color: #ffffff !important;
 }
 
+.dric-memberships-page .dric-memberships-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dric-memberships-page .dric-memberships-card-inner {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.dric-memberships-page .dric-memberships-card-inner:hover {
+  transform: none;
+}
+
+.dric-memberships-page .dric-memberships-logo-stage {
+  height: 13rem;
+  flex-shrink: 0;
+}
+
+.dric-memberships-page .dric-memberships-logo-image {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 1rem);
+  max-height: calc(100% - 1rem);
+  padding: 0;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 6px), transparent),
+    linear-gradient(to bottom, transparent, #000 6px, #000 calc(100% - 6px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 6px), transparent),
+    linear-gradient(to bottom, transparent, #000 6px, #000 calc(100% - 6px), transparent);
+  mask-composite: intersect;
+}
+
+.dric-memberships-page .dric-memberships-card-inner > h3 {
+  margin-top: 0.5rem;
+}
+
+.dric-memberships-page .dric-memberships-card-inner > p {
+  margin-top: 0.5rem;
+  min-height: 3rem;
+  line-height: 1.5rem;
+}
+
+html:not([data-theme="light"]) .dric-memberships-page .dric-memberships-card-button {
+  color: var(--color-cyan-300, #67e8f9);
+  border-color: color-mix(in srgb, var(--color-cyan-300, #67e8f9) 35%, transparent);
+}
+
+html:not([data-theme="light"]) .dric-memberships-page .dric-memberships-card-button:hover {
+  border-color: var(--color-cyan-300, #67e8f9);
+  background-color: color-mix(in srgb, var(--color-cyan-300, #67e8f9) 6%, transparent);
+}
+
 html[data-theme="light"] .dric-memberships-page {
   background:
     radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.96), transparent 28%),
