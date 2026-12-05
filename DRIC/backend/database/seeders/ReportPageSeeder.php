@@ -13,6 +13,16 @@ use Illuminate\Database\Seeder;
 
 class ReportPageSeeder extends Seeder
 {
+    private const DOWNLOAD_URLS = [
+        '2023' => 'https://dric.umss.edu.bo/wp-content/uploads/2025/03/Reporte-DRIC-2023-revision-final_compressed.pdf',
+        '2022' => 'https://dric.umss.edu.bo/wp-content/uploads/2023/11/Reporte-DRIC_-2022-edicion-final-comprimido.pdf',
+        '2021' => 'https://dric.umss.edu.bo/wp-content/uploads/2022/03/DRIC-INFORME-2021_.pdf',
+        '2020' => 'https://dric.umss.edu.bo/wp-content/uploads/2021/12/dric2020_compressed-1.pdf',
+        '2019' => 'https://dric.umss.edu.bo/wp-content/uploads/2021/12/dric2019_compressed.pdf',
+        '2018' => 'https://dric.umss.edu.bo/wp-content/uploads/2021/12/dric2018_compressed.pdf',
+        '2017' => 'https://dric.umss.edu.bo/wp-content/uploads/2021/12/dric2017_compressed.pdf',
+    ];
+
     public function run(): void
     {
         $page = Page::updateOrCreate(
@@ -62,7 +72,7 @@ class ReportPageSeeder extends Seeder
                 'is_active' => true,
                 'data' => [
                     'year' => $report['year'],
-                    'download_url' => '#',
+                    'download_url' => self::DOWNLOAD_URLS[$report['year']],
                 ],
             ]);
 

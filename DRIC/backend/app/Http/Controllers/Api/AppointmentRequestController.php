@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 use Throwable;
 
 class AppointmentRequestController extends Controller
@@ -14,23 +15,43 @@ class AppointmentRequestController extends Controller
     {
         $english = $request->input('locale') === 'en';
         app()->setLocale($english ? 'en' : 'es');
+        $timezone = $request->input('timezone');
+        $timezone = is_string($timezone) && in_array($timezone, timezone_identifiers_list(\DateTimeZone::ALL_WITH_BC), true)
+            ? $timezone
+            : config('app.timezone', 'UTC');
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:160'],
+            'name' => ['required', 'string', 'min:3', 'max:50', 'regex:/\A\p{L}[\p{L}\p{M}]*(?: +\p{L}[\p{L}\p{M}]*)*\z/u'],
             'email' => ['required', 'email', 'max:190'],
-            'phone' => ['nullable', 'string', 'max:80'],
-            'topic' => ['required', 'string', 'max:160'],
-            'date' => ['nullable', 'date'],
+            'phone' => ['nullable', 'string', 'max:30', 'regex:/^(?=(?:\D*\d){7,15}\D*$)\+?[0-9 ()-]+$/'],
+            'topic' => ['required', 'string', 'max:160', Rule::in([
+                'Convenios', 'Becas y movilidad', 'Certificados', 'Cooperación internacional', 'Otro',
+                'Agreements', 'Scholarships and mobility', 'Certificates', 'International cooperation', 'Other',
+            ])],
+            'date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.now($timezone)->toDateString()],
+            'timezone' => ['nullable', 'string', 'timezone:all_with_bc'],
             'message' => ['required', 'string', 'max:3000'],
             'consent' => ['accepted'],
             'locale' => ['nullable', 'string', 'in:es,en'],
         ], [
             'name.required' => $english ? 'Enter your full name.' : 'Escribe tu nombre completo.',
+            'name.min' => $english ? 'Your name must contain between 3 and 50 characters.' : 'El nombre debe tener entre 3 y 50 caracteres.',
+            'name.max' => $english ? 'Your name must contain between 3 and 50 characters.' : 'El nombre debe tener entre 3 y 50 caracteres.',
+            'name.regex' => $english ? 'Use only letters and spaces in your name, without numbers or special characters.' : 'Usa solo letras y espacios en el nombre, sin números ni caracteres especiales.',
             'email.required' => $english ? 'Enter your email address.' : 'Escribe tu correo electrónico.',
             'email.email' => $english ? 'Enter a valid email address.' : 'Ingresa un correo electrónico válido.',
             'topic.required' => $english ? 'Select an appointment topic.' : 'Selecciona el motivo de la cita.',
+            'topic.in' => $english ? 'Select an appointment topic.' : 'Selecciona el motivo de la cita.',
+            'phone.regex' => $english ? 'Enter 7 to 15 digits. A leading +, spaces, parentheses and hyphens are allowed.' : 'Ingresa entre 7 y 15 dígitos. Puedes usar + al inicio, espacios, paréntesis y guiones.',
+            'phone.max' => $english ? 'The phone number must not exceed 30 characters.' : 'El teléfono no debe superar los 30 caracteres.',
+            'date.date_format' => $english ? 'Enter a valid date.' : 'Ingresa una fecha válida.',
+            'date.after_or_equal' => $english ? 'Select today or a later date, based on your local time.' : 'Selecciona la fecha de hoy o una posterior, según tu hora local.',
+            'timezone.timezone' => $english ? 'Your local time zone could not be verified. Reload the page and try again.' : 'No se pudo verificar tu zona horaria. Recarga la página e inténtalo nuevamente.',
             'message.required' => $english ? 'Describe your request.' : 'Describe tu consulta.',
+            'message.max' => $english ? 'Your request must not exceed 3000 characters.' : 'La consulta no debe superar los 3000 caracteres.',
             'consent.accepted' => $english ? 'Agree to the use of your data to handle this request.' : 'Acepta el uso de tus datos para gestionar la solicitud.',
             'max.string' => $english ? 'This field is too long.' : 'Este campo es demasiado largo.',
+            'string' => $english ? 'Enter valid text in this field.' : 'Ingresa texto válido en este campo.',
+            'locale.in' => $english ? 'Select Spanish or English.' : 'Selecciona español o inglés.',
         ]);
 
         $locale = $validated['locale'] ?? 'es';
