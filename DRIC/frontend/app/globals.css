@@ -2515,6 +2515,21 @@ html[data-theme="light"] .dric-memberships-hero-glow {
   opacity: 0;
 }
 
+@media (max-width: 639px) {
+  .dric-mobile-call-card[data-expanded="false"] .dric-mobile-call-content {
+    display: none;
+  }
+
+  .dric-mobile-call-card[data-expanded="false"] .dric-mobile-call-description {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  }
+
+  .dric-mobile-call-card:hover {
+    transform: none;
+  }
+}
+
 .dric-memberships-page {
   background: #020617 !important;
   color: #ffffff !important;
@@ -3724,6 +3739,13 @@ html[data-theme="light"] .dric-news-page .MuiCard-root {
     0 0 18px rgba(197, 157, 255, 0.16),
     0 0 42px rgba(84, 36, 187, 0.12),
     0 30px 80px rgba(0, 0, 0, 0.24);
+}
+
+@media (min-width: 1024px) {
+  .dric-news-article-page .dric-news-article-photo {
+    max-width: var(--container-5xl, 64rem);
+    margin-inline: auto;
+  }
 }
 
 .dric-news-article-photo::before {

@@ -16,6 +16,7 @@ import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
 import { getOptionalPageBySlug } from "@/lib/api/pages";
 import type { CmsBlock, CmsPage, CmsSection } from "@/types/cms";
 import { mobilityData, slugifyProgramTitle, type Program } from "../data";
+import MobileCallCard from "./MobileCallCard";
 
 type Props = {
   params: Promise<{
@@ -283,18 +284,12 @@ export default async function MobilityProgramDetailPage({ params }: Props) {
 
             <div className="grid gap-5 lg:grid-cols-2">
               {match.program.calls.map((call, index) => (
-                <article
+                <MobileCallCard
                   key={`${call.title}-${index}`}
-                  className="dric-mobility-call-card group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-200/45 hover:bg-white/[0.075] md:p-7"
+                  title={call.title}
+                  description={call.description}
+                  isEnglish={isEnglish}
                 >
-                  <span className="absolute inset-x-7 top-0 h-1 rounded-b-full bg-gradient-to-r from-[#b1040f] via-cyan-200 to-transparent opacity-90" />
-
-                  <h3 className="pt-4 text-2xl font-semibold leading-tight tracking-[-0.04em] text-white">
-                    {call.title}
-                  </h3>
-
-                  <p className="mt-4 whitespace-pre-line text-sm leading-7 text-white/66">{call.description}</p>
-
                   <div className="mt-7 grid gap-4">
                     {call.benefits?.length ? (
                       <InfoBlock title={copy.benefits} items={call.benefits} />
@@ -324,7 +319,7 @@ export default async function MobilityProgramDetailPage({ params }: Props) {
                       </div>
                     ) : null}
                   </div>
-                </article>
+                </MobileCallCard>
               ))}
             </div>
           </div>
