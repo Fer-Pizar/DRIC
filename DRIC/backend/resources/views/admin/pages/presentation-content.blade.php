@@ -437,9 +437,11 @@
             }
         }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Contenido de Presentación'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <header class="topbar">
             <div>
                 <h1>Contenido de Presentación</h1>
@@ -707,6 +709,7 @@
             </div>
         </form>
     </main>
+    @include('admin.partials.content-end')
 
     <div class="crop-modal" id="crop-modal" aria-hidden="true">
         <div class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title">

@@ -421,9 +421,11 @@
             h1 { font-size: 28px; }
         }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => $config['page_title_es']])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <header class="topbar">
             <div>
                 <h1>{{ $config['page_title_es'] }}</h1>
@@ -565,6 +567,7 @@
             </div>
         </form>
     </main>
+    @include('admin.partials.content-end')
 
     <template id="document-template">
         <div class="document-row">

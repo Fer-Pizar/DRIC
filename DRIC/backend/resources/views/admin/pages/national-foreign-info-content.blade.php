@@ -67,9 +67,11 @@
         .sticky-actions { align-items: center; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 16px; bottom: 18px; box-shadow: 0 18px 45px rgba(15,23,42,.12); display: flex; justify-content: space-between; padding: 14px; position: sticky; z-index: 30; }
         @media (max-width: 900px) { .topbar, .sticky-actions, .item-header { align-items: stretch; flex-direction: column; } .language-grid, .two-grid { grid-template-columns: 1fr; } .item-actions, .link-actions { justify-content: flex-start; } }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Información para nacionales y extranjeros'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <header class="topbar">
             <div>
                 <h1>Información para nacionales y extranjeros</h1>
@@ -234,6 +236,7 @@
             </div>
         </form>
     </main>
+    @include('admin.partials.content-end')
 
     <template id="section-template">
         <article class="item-card" data-section-card data-image-card data-crop-aspect="1.8" data-crop-label="Marco ancho 9:5, igual al bloque de imagen de la página pública.">

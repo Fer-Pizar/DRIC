@@ -41,9 +41,12 @@
             .actions { display: block; }
         }
     </style>
+    @include('admin.partials.management-styles')
 </head>
-<body>
-    <main class="container">
+<body class="admin-content-view admin-management-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Crear usuario', 'workspaceParentLabel' => 'Usuarios', 'workspaceParentRoute' => 'admin.users.index'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
+    <div class="container">
         <div class="header">
             <h1>Crear usuario</h1>
             <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">Volver</a>
@@ -54,6 +57,8 @@
             @include('admin.users._form')
             <div class="actions"><button type="submit" class="btn btn-primary">Guardar usuario</button></div>
         </form>
+    </div>
     </main>
+    @include('admin.partials.content-end')
 </body>
 </html>

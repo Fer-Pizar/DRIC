@@ -83,8 +83,11 @@
             }
         }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Crear página'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
     <div class="container">
         <div class="header">
             <h1>Crear página</h1>
@@ -101,5 +104,7 @@
             </div>
         </form>
     </div>
+    </main>
+    @include('admin.partials.content-end')
 </body>
 </html>

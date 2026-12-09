@@ -860,5 +860,6 @@
             }
         });
     </script>
+    @include('admin.partials.auto-dismiss-messages')
 </body>
 </html>

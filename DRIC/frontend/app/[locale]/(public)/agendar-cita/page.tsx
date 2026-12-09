@@ -28,7 +28,7 @@ const content = {
     datePast: "Selecciona la fecha de hoy o una posterior, según tu hora local.",
     messageLength: "La consulta no debe superar los 3000 caracteres.",
     emailRequired: "Escribe tu correo electrónico.",
-    emailInvalid: "Ingresa un correo electrónico válido.",
+    emailInvalid: "Ingresa un correo válido.",
     topicRequired: "Selecciona el motivo de la cita.",
     messageRequired: "Describe tu consulta.",
     consentRequired: "Acepta el uso de tus datos para gestionar la solicitud.",
@@ -138,7 +138,8 @@ export default function AgendarCitaPage({ params }: Props) {
 
   const updateField = (field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => ({ ...prev, [field]: "" }));
+    const emailError = field === "email" ? validateAppointment({ ...form, email: value }, t.topics).email : undefined;
+    setErrors((prev) => ({ ...prev, [field]: emailError ? t[emailError] : "" }));
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -244,7 +245,7 @@ export default function AgendarCitaPage({ params }: Props) {
                 {errors.name && <p id="name-error" role="alert" className="mt-2 text-sm text-red-500">{errors.name}</p>}
               </div>
               <div className="min-w-0 [&_input]:w-full">
-              <input name="email" maxLength={190} aria-label={t.email} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} required type="email" placeholder={t.email} value={form.email} onChange={(e) => updateField("email", e.target.value)} className="dric-appointment-field min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:px-5 sm:py-4" />
+              <input name="email" autoComplete="email" inputMode="email" maxLength={190} aria-label={t.email} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} required type="email" placeholder={t.email} value={form.email} onChange={(e) => updateField("email", e.target.value)} className="dric-appointment-field min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:px-5 sm:py-4" />
                 {errors.email && <p id="email-error" role="alert" className="mt-2 text-sm text-red-500">{errors.email}</p>}
               </div>
               <input name="phone" type="tel" autoComplete="tel" maxLength={30} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} aria-label={t.phone} placeholder={t.phone} value={form.phone} onChange={(e) => updateField("phone", e.target.value)} className="dric-appointment-field min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:px-5 sm:py-4" />

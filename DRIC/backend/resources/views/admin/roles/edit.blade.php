@@ -29,9 +29,12 @@
             label.permission { line-height: 1.35; }
         }
     </style>
+    @include('admin.partials.management-styles')
 </head>
-<body>
-    <main class="container">
+<body class="admin-content-view admin-management-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Editar rol', 'workspaceParentLabel' => 'Roles y permisos', 'workspaceParentRoute' => 'admin.roles.index'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
+    <div class="container">
         <div class="header">
             <div>
                 <h1>Editar rol</h1>
@@ -66,6 +69,8 @@
                 <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
+    </div>
     </main>
+    @include('admin.partials.content-end')
 </body>
 </html>
