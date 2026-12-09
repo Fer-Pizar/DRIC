@@ -13,6 +13,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC</title>
@@ -1127,11 +1128,24 @@
             }
         }
     </style>
+    @include('admin.dashboard.styles')
+    @if ($isAdmin)
+        @include('admin.dashboard.settings-styles')
+    @endif
 </head>
 <body>
-    <main class="shell">
+    @include('admin.dashboard.sidebar')
+    <div class="dashboard-workspace">
+    <header class="dashboard-topbar">
+        <p>Inicio <span aria-hidden="true">/</span> <strong>Panel principal</strong></p>
+        <div class="dashboard-topbar-actions">
+            <span class="dashboard-role-pill">{{ $roleLabel }}</span>
+            <a href="{{ $frontendUrl }}" target="_blank" rel="noopener noreferrer">Ver sitio público <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+    <main class="shell" id="dashboard-content" tabindex="-1">
         @if (session('success'))
-            <div class="notice">{{ session('success') }}</div>
+            <div class="notice" data-auto-dismiss>{{ session('success') }}</div>
         @endif
 
         @if ($errors->any())
@@ -1152,50 +1166,6 @@
                 <p class="lead">Gestiona el contenido publico del sitio y accede a las herramientas disponibles para tu rol.</p>
             </div>
 
-            <aside class="user-panel" aria-label="Sesion y permisos">
-                <div>
-                    <div class="identity">
-                        <span class="avatar" aria-hidden="true">
-                            @if ($photoUrl)
-                                <img src="{{ $photoUrl }}" alt="">
-                            @else
-                                <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
-                            @endif
-                        </span>
-                        <div>
-                            <h2>{{ $displayName }}</h2>
-                            <p>{{ $user->email }}</p>
-                        </div>
-                    </div>
-
-                    <div class="role-box">
-                        <div class="role-title">
-                            <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-                            {{ $roleLabel }}
-                        </div>
-                        <p>{{ $roleDescription }}</p>
-                    </div>
-                </div>
-
-                <div class="panel-actions">
-                    @if ($isAdmin)
-                        <a class="profile-link" href="{{ route('admin.users.edit', $user) }}">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-                            Editar
-                        </a>
-                    @else
-                        <a class="profile-link" href="{{ route('admin.profile.edit') }}">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
-                            Perfil
-                        </a>
-                    @endif
-
-                    <form class="logout" method="POST" action="{{ route('admin.logout') }}">
-                        @csrf
-                        <button type="submit">Cerrar sesion</button>
-                    </form>
-                </div>
-            </aside>
         </section>
 
         <div class="section-title">
@@ -1254,9 +1224,10 @@
         </section>
 
         @if ($isAdmin)
+            <div class="site-configuration" id="site-configuration">
             <div class="section-title">
                 <div>
-                    <h2>Configuracion del sitio</h2>
+                    <h2>Configuración del sitio</h2>
                     <p>Herramientas disponibles solo para administradores.</p>
                 </div>
             </div>
@@ -1518,6 +1489,7 @@
                     </div>
                 </form>
             </section>
+            </div>
         @endif
 
         <section class="permission-note">
@@ -1551,6 +1523,7 @@
             <div class="media-editor-error" id="logo-media-error"></div>
         </div>
     </main>
+    </div>
     <script>
         const maxLogoBytes = 2 * 1024 * 1024;
         const allowedLogoTypes = ["image/jpeg", "image/png", "image/webp"];
@@ -2323,5 +2296,6 @@
             });
         });
     </script>
+    @include('admin.partials.auto-dismiss-messages')
 </body>
 </html>

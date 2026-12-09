@@ -107,6 +107,7 @@ export default async function MembresiasPage({ params }: Props) {
                 className="dric-memberships-card"
                 key={item.name}
                 sx={{
+                  position: "relative",
                   borderRadius: "30px",
                   background: "rgba(255,255,255,0.06)",
                   border: "1px solid rgba(255,255,255,0.10)",
@@ -117,14 +118,13 @@ export default async function MembresiasPage({ params }: Props) {
               >
                 <div className="dric-memberships-card-inner group relative flex min-h-[430px] flex-col bg-white/[0.06] p-8 transition duration-500 hover:-translate-y-1">
                   <div className="absolute right-6 top-6 h-20 w-20 rounded-full bg-[#003770]/10 blur-2xl" />
-                  <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#E30613] via-[#003770] to-[#ffffff]" />
 
-                  <div className="flex h-32 w-full items-center justify-center">
+                  <div className="dric-memberships-logo-stage flex h-32 w-full items-center justify-center">
                     {item.logo ? (
                       <img
                         src={item.logo}
                         alt={`${isEnglish ? item.nameEn ?? item.name : item.name} logo`}
-                        className="h-auto max-h-24 w-auto max-w-[220px] object-contain"
+                        className="dric-memberships-logo-image h-auto max-h-24 w-auto max-w-[220px] object-contain"
                       />
                     ) : (
                       <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/70">
@@ -191,6 +191,7 @@ export default async function MembresiasPage({ params }: Props) {
                     </Link>
                   ) : null}
                 </div>
+                <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#E30613] via-[#003770] to-[#ffffff]" />
               </Card>
             ))}
           </div>

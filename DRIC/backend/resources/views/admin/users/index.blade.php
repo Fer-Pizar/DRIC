@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Usuarios</title>
@@ -35,9 +36,12 @@
             th, td { padding: 10px; white-space: nowrap; }
         }
     </style>
+    @include('admin.partials.management-styles')
 </head>
-<body>
-    <main class="container">
+<body class="admin-content-view admin-management-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Usuarios', 'workspaceParentLabel' => 'Usuarios', 'workspaceParentRoute' => 'admin.users.index'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
+    <div class="container">
         <div class="header">
             <h1>Usuarios</h1>
             <div class="header-actions">
@@ -97,6 +101,8 @@
         </div>
 
         <div class="pagination">{{ $users->links('admin.partials.pagination') }}</div>
+    </div>
     </main>
+    @include('admin.partials.content-end')
 </body>
 </html>

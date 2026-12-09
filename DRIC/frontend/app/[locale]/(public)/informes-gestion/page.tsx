@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
-import { publicAssetHref } from "@/lib/api/assets";
+import { reportDownloadHref } from "@/lib/reports/reportLinks";
 import { getOptionalPageBySlug } from "@/lib/api/pages";
 import type { CmsBlock, CmsPage } from "@/types/cms";
 
@@ -214,17 +214,17 @@ export default async function InformesGestionPage({ params }: Props) {
                       {report.date}
                     </div>
 
-                    <a
-                      href={report.downloadUrl}
-                      target={report.downloadUrl === "#" ? undefined : "_blank"}
-                      rel={report.downloadUrl === "#" ? undefined : "noreferrer"}
-                      className="mt-7 inline-flex"
-                    >
                       <Button
+                        component="a"
+                        href={report.downloadUrl}
+                        target={report.downloadUrl ? "_blank" : undefined}
+                        rel={report.downloadUrl ? "noopener noreferrer" : undefined}
+                        disabled={!report.downloadUrl}
                         className="dric-reports-download-button"
                         variant="contained"
                         endIcon={<DownloadRoundedIcon />}
                         sx={{
+                          mt: 3.5,
                           borderRadius: "999px",
                           px: 3,
                           py: 1.1,
@@ -236,7 +236,6 @@ export default async function InformesGestionPage({ params }: Props) {
                       >
                         {t.downloadLabel}
                       </Button>
-                    </a>
                   </div>
                 </div>
               </Card>
@@ -254,7 +253,7 @@ type ReportItem = {
   title: string;
   date: string;
   year: string;
-  downloadUrl: string;
+  downloadUrl?: string;
 };
 
 function cmsContent(page: CmsPage | null, locale: "es" | "en") {
@@ -276,7 +275,7 @@ function cmsContent(page: CmsPage | null, locale: "es" | "en") {
     coverTitle: settingString(settings, `cover_title_${locale}`) || fallback.coverTitle,
     yearLabel: settingString(settings, `year_label_${locale}`) || fallback.yearLabel,
     downloadLabel: settingString(settings, `download_label_${locale}`) || fallback.downloadLabel,
-    reports: fallback.reports.map((report) => ({ ...report, downloadUrl: "#" })),
+    reports: fallback.reports.map((report) => ({ ...report, downloadUrl: reportDownloadHref(report.year) })),
   };
 }
 
@@ -309,7 +308,7 @@ function reportFromBlock(block: CmsBlock): ReportItem | null {
     title: block.title,
     date: block.cta_label || "",
     year,
-    downloadUrl: publicAssetHref(dataString(block, "download_url")),
+    downloadUrl: reportDownloadHref(year, dataString(block, "download_url")),
   };
 }
 

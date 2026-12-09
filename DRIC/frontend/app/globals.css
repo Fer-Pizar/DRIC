@@ -1398,6 +1398,19 @@ html[data-theme="light"] .dric-scholarship-detail-page .dric-neon-country-title 
     0 16px 38px rgba(15, 23, 42, 0.18);
 }
 
+.dric-campus-life-page .dric-campus-final-card {
+  box-shadow: none !important;
+}
+
+html:not([data-theme="light"]) .dric-campus-life-page .dric-campus-story-label {
+  color: var(--color-cyan-300, #67e8f9);
+}
+
+html[data-theme="light"] main.dric-theme-page.dric-campus-life-page .dric-campus-final-card {
+  border-color: var(--color-cyan-300, #67e8f9) !important;
+  box-shadow: none !important;
+}
+
 .dric-scholarship-detail-page .dric-scholarship-program-card,
 .dric-campus-life-page .dric-campus-feature-card,
 html[data-theme="dark"] .dric-scholarship-index-page .dric-scholarship-option,
@@ -2515,9 +2528,79 @@ html[data-theme="light"] .dric-memberships-hero-glow {
   opacity: 0;
 }
 
+@media (max-width: 639px) {
+  .dric-mobile-call-card[data-expanded="false"] .dric-mobile-call-content {
+    display: none;
+  }
+
+  .dric-mobile-call-card[data-expanded="false"] .dric-mobile-call-description {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  }
+
+  .dric-mobile-call-card:hover {
+    transform: none;
+  }
+}
+
 .dric-memberships-page {
   background: #020617 !important;
   color: #ffffff !important;
+}
+
+.dric-memberships-page .dric-memberships-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dric-memberships-page .dric-memberships-card-inner {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.dric-memberships-page .dric-memberships-card-inner:hover {
+  transform: none;
+}
+
+.dric-memberships-page .dric-memberships-logo-stage {
+  height: 13rem;
+  flex-shrink: 0;
+}
+
+.dric-memberships-page .dric-memberships-logo-image {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 1rem);
+  max-height: calc(100% - 1rem);
+  padding: 0;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 6px), transparent),
+    linear-gradient(to bottom, transparent, #000 6px, #000 calc(100% - 6px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 6px), transparent),
+    linear-gradient(to bottom, transparent, #000 6px, #000 calc(100% - 6px), transparent);
+  mask-composite: intersect;
+}
+
+.dric-memberships-page .dric-memberships-card-inner > h3 {
+  margin-top: 0.5rem;
+}
+
+.dric-memberships-page .dric-memberships-card-inner > p {
+  margin-top: 0.5rem;
+  min-height: 3rem;
+  line-height: 1.5rem;
+}
+
+html:not([data-theme="light"]) .dric-memberships-page .dric-memberships-card-button {
+  color: var(--color-cyan-300, #67e8f9);
+  border-color: color-mix(in srgb, var(--color-cyan-300, #67e8f9) 35%, transparent);
+}
+
+html:not([data-theme="light"]) .dric-memberships-page .dric-memberships-card-button:hover {
+  border-color: var(--color-cyan-300, #67e8f9);
+  background-color: color-mix(in srgb, var(--color-cyan-300, #67e8f9) 6%, transparent);
 }
 
 html[data-theme="light"] .dric-memberships-page {
@@ -2701,9 +2784,93 @@ html[data-theme="light"] .dric-regulations-page .dric-regulations-input input::p
   color: #67e8f9;
 }
 
-.dric-regulations-category-select option {
-  background: #020617;
-  color: #ffffff;
+.dric-regulations-filter-menu.dric-regulations-custom-select {
+  min-width: 220px;
+  padding: 0;
+  font-family: inherit;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dric-regulations-custom-select .MuiSelect-select {
+  padding: 0.85rem 2.75rem 0.85rem 1.1rem;
+  font: inherit;
+}
+
+.dric-regulations-custom-select .MuiOutlinedInput-notchedOutline {
+  border: 0;
+}
+
+.dric-regulations-custom-select .MuiSelect-icon {
+  right: 0.9rem;
+  color: currentColor;
+}
+
+.dric-regulations-filter-menu.dric-regulations-custom-select.Mui-focused {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.MuiPaper-root.dric-regulations-filter-options {
+  margin-top: 0.5rem;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, #102741, #071326);
+  color: #e2f6fb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 48px rgba(0, 0, 0, 0.3);
+}
+
+.dric-regulations-filter-options .MuiList-root {
+  padding: 0.4rem;
+}
+
+.dric-regulations-filter-options .MuiMenuItem-root {
+  min-height: 46px;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.95rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dric-regulations-filter-options .MuiMenuItem-root:hover,
+.dric-regulations-filter-options .MuiMenuItem-root.Mui-focusVisible {
+  background: rgba(103, 232, 249, 0.08);
+}
+
+.dric-regulations-filter-options .MuiMenuItem-root.Mui-selected,
+.dric-regulations-filter-options .MuiMenuItem-root.Mui-selected:hover {
+  background: rgba(103, 232, 249, 0.14);
+  color: #67e8f9;
+}
+
+.dric-regulations-filter-options .dric-regulations-option-check {
+  visibility: hidden;
+}
+
+.dric-regulations-filter-options .Mui-selected .dric-regulations-option-check {
+  visibility: visible;
+}
+
+html[data-theme="light"] .MuiPaper-root.dric-regulations-filter-options {
+  border-color: rgba(0, 55, 112, 0.14);
+  background: linear-gradient(145deg, #ffffff, #edf5fb);
+  color: #003770;
+  box-shadow: inset 0 1px 0 #ffffff, 0 20px 48px rgba(0, 55, 112, 0.16);
+}
+
+html[data-theme="light"] .dric-regulations-filter-options .MuiMenuItem-root:hover,
+html[data-theme="light"] .dric-regulations-filter-options .MuiMenuItem-root.Mui-focusVisible {
+  background: rgba(0, 55, 112, 0.05);
+}
+
+html[data-theme="light"] .dric-regulations-filter-options .MuiMenuItem-root.Mui-selected,
+html[data-theme="light"] .dric-regulations-filter-options .MuiMenuItem-root.Mui-selected:hover {
+  background: rgba(0, 55, 112, 0.09);
+  color: #003770;
 }
 
 .dric-regulations-download:hover,
@@ -3275,6 +3442,46 @@ html[data-theme="light"] .dric-appointment-form {
     0 24px 70px rgba(15, 23, 42, 0.12) !important;
 }
 
+.dric-appointment-field.dric-appointment-topic-select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: #071126;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.dric-appointment-topic-select .MuiSelect-select {
+  padding: 0.875rem 2.75rem 0.875rem 1rem;
+}
+
+.dric-appointment-topic-select .MuiOutlinedInput-notchedOutline {
+  border: 0;
+}
+
+.dric-appointment-topic-select .MuiSelect-icon {
+  right: 0.9rem;
+  color: currentColor;
+}
+
+.dric-appointment-topic-select.Mui-focused {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.dric-appointment-topic-options .MuiMenuItem-root {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .dric-appointment-topic-select .MuiSelect-select {
+    padding: 1rem 2.75rem 1rem 1.25rem;
+  }
+}
+
 html[data-theme="light"] .dric-appointment-field {
   background: rgba(255, 255, 255, 0.86) !important;
   border-color: rgba(148, 163, 184, 0.42) !important;
@@ -3669,6 +3876,13 @@ html[data-theme="light"] .dric-news-page .MuiCard-root {
     0 0 18px rgba(197, 157, 255, 0.16),
     0 0 42px rgba(84, 36, 187, 0.12),
     0 30px 80px rgba(0, 0, 0, 0.24);
+}
+
+@media (min-width: 1024px) {
+  .dric-news-article-page .dric-news-article-photo {
+    max-width: var(--container-5xl, 64rem);
+    margin-inline: auto;
+  }
 }
 
 .dric-news-article-photo::before {

@@ -1,11 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ArticleRoundedIcon from "@mui/icons-material/ArticleRounded";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
+import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
 import type { RegulationItem } from "@/lib/regulations/regulationsCatalog";
 
 type Props = {
@@ -49,6 +52,16 @@ export default function RegulationsExplorer({ locale, regulations }: Props) {
   const t = labels[language];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | RegulationItem["categoryKey"]>("all");
+  const filterRef = useRef<HTMLDivElement>(null);
+  const [filterWidth, setFilterWidth] = useState<number>();
+
+  useEffect(() => {
+    const element = filterRef.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterWidth(element.getBoundingClientRect().width));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const filteredRegulations = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -76,32 +89,35 @@ export default function RegulationsExplorer({ locale, regulations }: Props) {
           />
         </label>
 
-        <label className="dric-regulations-filter-menu flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-3">
-          <span className="flex items-center text-white/55">
-            <TuneRoundedIcon sx={{ fontSize: 16 }} />
-          </span>
-          <span className="relative inline-flex min-w-[170px] items-center">
-            <select
-              value={category}
-              onChange={(event) =>
-                setCategory(event.target.value as "all" | RegulationItem["categoryKey"])
-              }
-              aria-label={t.category}
-              className="dric-regulations-category-select w-full appearance-none bg-transparent pr-8 text-xs font-bold uppercase tracking-[0.18em] text-white outline-none"
-            >
-              <option value="all">{t.all}</option>
-              {categoryOrder.map((key) => (
-                <option key={key} value={key}>
-                  {t.groups[key]}
-                </option>
-              ))}
-            </select>
-            <KeyboardArrowDownRoundedIcon
-              className="pointer-events-none absolute right-0"
-              sx={{ fontSize: 20 }}
-            />
-          </span>
-        </label>
+        <Select
+          ref={filterRef}
+          value={category}
+          onChange={(event) => setCategory(event.target.value as typeof category)}
+          inputProps={{ "aria-label": t.category }}
+          className="dric-regulations-filter-menu dric-regulations-custom-select"
+          IconComponent={KeyboardArrowDownRoundedIcon}
+          renderValue={(value) => (
+            <span className="flex items-center gap-3">
+              <TuneRoundedIcon sx={{ fontSize: 18, opacity: 0.7 }} />
+              {value === "all" ? t.all : t.groups[value]}
+            </span>
+          )}
+          MenuProps={{
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            transformOrigin: { vertical: "top", horizontal: "right" },
+            slotProps: {
+              paper: { className: "dric-regulations-filter-options", style: { width: filterWidth } },
+              list: { "aria-label": t.category },
+            },
+          }}
+        >
+          {(["all", ...categoryOrder] as const).map((key) => (
+            <MenuItem key={key} value={key}>
+              <span>{key === "all" ? t.all : t.groups[key]}</span>
+              <CheckRoundedIcon className="dric-regulations-option-check" sx={{ fontSize: 18 }} />
+            </MenuItem>
+          ))}
+        </Select>
       </div>
 
       <div className="mt-7 flex items-center justify-between gap-4 border-y border-white/10 py-4">

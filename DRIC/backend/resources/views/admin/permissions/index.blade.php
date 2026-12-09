@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Permisos</title>
@@ -32,9 +33,12 @@
             table { min-width: 720px; }
         }
     </style>
+    @include('admin.partials.management-styles')
 </head>
-<body>
-    <main class="container">
+<body class="admin-content-view admin-management-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Permisos', 'workspaceParentLabel' => 'Permisos', 'workspaceParentRoute' => 'admin.permissions.index'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
+    <div class="container">
         <div class="header">
             <h1>Permisos</h1>
             <div class="header-actions">
@@ -91,6 +95,8 @@
                 </tbody>
             </table>
         </div>
+    </div>
     </main>
+    @include('admin.partials.content-end')
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Apoyo Financiero</title>
@@ -76,9 +77,11 @@
             h1 { font-size: 28px; }
         }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Apoyo Financiero'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <header class="topbar">
             <div>
                 <h1>Apoyo Financiero</h1>
@@ -324,6 +327,7 @@
             </div>
         </form>
     </main>
+    @include('admin.partials.content-end')
 
     <template id="document-template">
         <div class="document-row">

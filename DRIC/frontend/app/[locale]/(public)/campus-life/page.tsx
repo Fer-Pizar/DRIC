@@ -294,7 +294,7 @@ export default async function CampusLifePage({ params }: Props) {
                   ) : null}
 
                   <div className="flex min-w-0 flex-col justify-center p-5 min-[360px]:p-8 md:p-12">
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#E30613] min-[360px]:text-sm min-[360px]:tracking-[0.25em]">
+                    <p className="dric-campus-story-label text-xs font-bold uppercase tracking-[0.12em] text-[#E30613] min-[360px]:text-sm min-[360px]:tracking-[0.25em]">
                       {index === 0 ? t.features : index === 1 ? t.strengths : t.other}
                     </p>
                     <h3 className="mt-5 min-w-0 hyphens-none text-[clamp(1.5rem,8vw,2.25rem)] font-normal tracking-[-0.05em] sm:text-4xl">{section.title}</h3>
@@ -339,7 +339,7 @@ export default async function CampusLifePage({ params }: Props) {
             ) : null}
 
             <div className="flex min-w-0 flex-col justify-center p-5 min-[360px]:p-8 md:p-12">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#E30613] min-[360px]:text-sm min-[360px]:tracking-[0.25em]">
+              <p className="dric-campus-story-label text-xs font-bold uppercase tracking-[0.12em] text-[#E30613] min-[360px]:text-sm min-[360px]:tracking-[0.25em]">
                 {resolvedMuseumSection.eyebrow}
               </p>
               <h3 className="mt-5 min-w-0 hyphens-none text-[clamp(1.5rem,8vw,2.25rem)] font-normal tracking-[-0.05em] sm:text-4xl">{resolvedMuseumSection.title}</h3>
@@ -347,10 +347,10 @@ export default async function CampusLifePage({ params }: Props) {
             </div>
           </Link>
 
-          <div className="mt-20 overflow-hidden rounded-[2.5rem] bg-[#020617] text-white shadow-2xl shadow-slate-300/60">
+          <div className="dric-campus-final-card mt-10 overflow-hidden rounded-[2.5rem] border border-cyan-300 bg-[#020617] text-white">
             <div className={`grid gap-0 ${resolvedCochabambaSection.image ? "lg:grid-cols-[0.95fr_1.05fr]" : ""}`}>
               <div className="min-w-0 p-5 min-[360px]:p-8 md:p-12">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#E30613] min-[360px]:text-sm min-[360px]:tracking-[0.25em]">
+                <p className="dric-campus-story-label text-xs font-bold uppercase tracking-[0.12em] text-[#E30613] min-[360px]:text-sm min-[360px]:tracking-[0.25em]">
                   {resolvedCochabambaSection.eyebrow}
                 </p>
                 <h2 className="mt-5 min-w-0 hyphens-none text-[clamp(1.875rem,10vw,3rem)] font-normal tracking-[-0.06em] sm:text-5xl">

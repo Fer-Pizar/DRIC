@@ -24,6 +24,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Inicio</title>
@@ -102,9 +103,11 @@
         .crop-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
         @media (max-width: 940px) { .topbar, .sticky-actions { align-items: stretch; flex-direction: column; } .language-grid, .two-grid, .three-grid { grid-template-columns: 1fr; } }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Inicio'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <header class="topbar">
             <div>
                 <h1>Inicio</h1>
@@ -395,6 +398,7 @@
             </div>
         </form>
     </main>
+    @include('admin.partials.content-end')
 
     <template id="faq-template">
         <article class="item-card faq-row">

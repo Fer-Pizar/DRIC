@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Becas y Movilidad</title>
@@ -44,9 +45,11 @@
         .card-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
         @media (max-width: 900px) { .topbar, .sticky-actions, .card-heading { align-items: stretch; flex-direction: column; } .language-grid, .two-grid { grid-template-columns: 1fr; } }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Becas y Movilidad'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         @php
             $cardEditLinks = [
                 1 => $scholarshipPage ? [
@@ -158,6 +161,7 @@
             </div>
         </form>
     </main>
+    @include('admin.partials.content-end')
     <script>
         const cardHistory = new WeakMap();
         const fieldStartSnapshots = new WeakMap();

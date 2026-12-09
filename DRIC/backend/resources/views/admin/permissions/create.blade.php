@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Crear permiso</title>
@@ -31,9 +32,12 @@
             .btn { box-sizing: border-box; text-align: center; width: 100%; }
         }
     </style>
+    @include('admin.partials.management-styles')
 </head>
-<body>
-    <main class="container">
+<body class="admin-content-view admin-management-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Crear permiso', 'workspaceParentLabel' => 'Permisos', 'workspaceParentRoute' => 'admin.permissions.index'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
+    <div class="container">
         <div class="header">
             <h1>Crear permiso</h1>
             <a href="{{ route('admin.permissions.index') }}" class="btn btn-secondary">Volver</a>
@@ -56,6 +60,8 @@
                 <a href="{{ route('admin.permissions.index') }}" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
+    </div>
     </main>
+    @include('admin.partials.content-end')
 </body>
 </html>

@@ -75,6 +75,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Paginas</title>
@@ -447,9 +448,19 @@
             }
         }
     </style>
+    @include('admin.dashboard.styles')
+    @include('admin.pages.index-styles')
 </head>
-<body>
-    <main class="page-shell">
+<body class="admin-pages-view">
+    @include('admin.dashboard.sidebar')
+    <div class="dashboard-workspace">
+    <header class="dashboard-topbar">
+        <p><a href="{{ route('admin.dashboard') }}">Inicio</a> <span aria-hidden="true">/</span> <strong>Páginas y secciones</strong></p>
+        <div class="dashboard-topbar-actions">
+            <span class="dashboard-role-pill">{{ $isAdmin ? 'Administrador' : 'Editor' }}</span>
+        </div>
+    </header>
+    <main class="page-shell shell" id="dashboard-content" tabindex="-1">
         <section class="hero">
             <div>
                 <p class="eyebrow">Panel DRIC</p>
@@ -473,7 +484,7 @@
 
         @if ($pages->count())
             @foreach ($groupedPages as $groupKey => $items)
-                <section class="group">
+                <section class="group" id="pages-group-{{ $loop->index }}">
                     <div class="group-header">
                         <div>
                             <h2>{{ $groupTitle($groupKey) }}</h2>
@@ -530,5 +541,7 @@
             </div>
         @endif
     </main>
+    </div>
+    @include('admin.partials.auto-dismiss-messages')
 </body>
 </html>

@@ -142,8 +142,8 @@ export default function ValidateCertificateClient({ editableText }: Props) {
     <>
       <Header />
 
-      <main className="dric-certificate-page relative overflow-hidden px-4 pb-[49px] pt-[135px] sm:px-6 sm:pt-[149px] md:pt-[153px]">
-        <section className="relative mx-auto max-w-6xl">
+      <main className="dric-certificate-page relative overflow-hidden px-4 pb-[49px] pt-[135px] sm:pt-[149px] md:px-6 md:pt-[153px]">
+        <section className="relative mx-auto max-w-7xl">
           <div className="dric-certificate-glass rounded-3xl p-5 sm:p-8 md:rounded-[2.8rem] md:p-12">
             <p className="mb-4 max-w-full text-xs font-semibold uppercase leading-relaxed tracking-[0.22em] text-[#E30613] sm:tracking-[0.38em]">
               {editableText.eyebrow}

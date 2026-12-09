@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @include('partials.favicon')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel DRIC - Contenido de Normativas</title>
@@ -51,9 +52,11 @@
         .sticky-actions { align-items: center; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 16px; bottom: 18px; box-shadow: 0 18px 45px rgba(15,23,42,.12); display: flex; justify-content: space-between; padding: 14px; position: sticky; z-index: 30; }
         @media (max-width: 820px) { .topbar, .sticky-actions, .document-header { align-items: stretch; flex-direction: column; } .language-grid, .document-grid { grid-template-columns: 1fr; } }
     </style>
+    @include('admin.partials.content-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Contenido de Normativas'])
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <header class="topbar">
             <div>
                 <h1>Contenido de Normativas</h1>
@@ -259,6 +262,7 @@
             </article>
         </template>
     </main>
+    @include('admin.partials.content-end')
 
     <script>
         const list = document.getElementById("documents-list");
