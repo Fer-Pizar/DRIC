@@ -175,8 +175,29 @@
             }
         }
     </style>
+    @include('admin.auth.presentation-styles')
+    <style>
+        .badge { width: 46px; height: 46px; margin-bottom: 22px; border: 1px solid #dce5ee; border-radius: 13px; background: #f5f8fc; color: #285176; }
+        .card h1 { margin-bottom: 18px; }
+        .card > p { margin-bottom: 24px; color: #738093; font-size: 14px; line-height: 1.8; text-align: justify; }
+        .note { margin-bottom: 28px; padding: 16px; border: 1px solid #e2e9f1; border-radius: 12px; background: #f5f8fc; color: #526b84; font-size: 13px; font-weight: 400; line-height: 1.7; }
+        input[type="email"] { margin-bottom: 24px; }
+        .actions { gap: 12px; }
+        .btn { min-height: 50px; padding: 13px 14px; border-radius: 10px; font-size: 13px; font-weight: 550; line-height: 1.4; transition: background 0.18s ease; }
+        .btn:hover { transform: none; }
+        .btn-primary { background: #184570; box-shadow: 0 4px 10px #18457012; }
+        .btn-primary:hover { background: #153553; }
+        .btn-secondary { border-color: #dce5ee; background: #f7f9fc; color: #52657a; box-shadow: none; }
+        .btn-secondary:hover { background: #eef3f8; box-shadow: none; }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.7; }
+        @media (prefers-reduced-motion: reduce) {
+            .btn { transition: none; }
+        }
+    </style>
 </head>
 <body>
+    <div class="login-layout">
+    @include('admin.auth.institution-panel')
     <main class="card">
         <div class="badge" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -210,5 +231,6 @@
             </div>
         </form>
     </main>
+    </div>
 </body>
 </html>

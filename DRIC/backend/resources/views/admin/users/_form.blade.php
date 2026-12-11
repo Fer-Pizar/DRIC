@@ -33,13 +33,21 @@
         <div class="section-grid">
         <div class="field">
             <label for="password">Contraseña</label>
-            <input id="password" name="password" type="password">
+            @isset($user)
+                @include('admin.users.password-field', ['fieldId' => 'password', 'fieldLabel' => 'contraseña'])
+            @else
+                <input id="password" name="password" type="password">
+            @endisset
             @error('password') <div class="field-error">{{ $message }}</div> @enderror
         </div>
 
         <div class="field">
             <label for="password_confirmation">Confirmar contraseña</label>
-            <input id="password_confirmation" name="password_confirmation" type="password">
+            @isset($user)
+                @include('admin.users.password-field', ['fieldId' => 'password_confirmation', 'fieldLabel' => 'confirmación de contraseña'])
+            @else
+                <input id="password_confirmation" name="password_confirmation" type="password">
+            @endisset
         </div>
         </div>
     </section>

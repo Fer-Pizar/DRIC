@@ -37,6 +37,14 @@
         }
     </style>
     @include('admin.partials.management-styles')
+    <style>
+        .admin-management-view .row-actions .user-action { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+        .admin-management-view .row-actions .user-action.btn-edit { color: #367bb5; }
+        .admin-management-view .row-actions .user-action.btn-danger { color: #c43c4a; }
+        .admin-management-view .row-actions .user-action.btn-edit:hover { background: #eef4fa; }
+        .admin-management-view .row-actions .user-action.btn-danger:hover { background: #fbf0f2; }
+        .user-action svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
 </head>
 <body class="admin-content-view admin-management-view">
     @include('admin.partials.content-start', ['workspaceTitle' => 'Usuarios', 'workspaceParentLabel' => 'Usuarios', 'workspaceParentRoute' => 'admin.users.index'])
@@ -80,7 +88,9 @@
                             <td class="muted">{{ $user->created_at?->format('Y-m-d H:i') }}</td>
                             <td>
                                 <div class="row-actions">
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="btn-edit">Editar</a>
+                                    <a href="{{ route('admin.users.edit', $user) }}" class="btn-edit user-action" aria-label="Editar usuario {{ $user->name }}" title="Editar">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3ZM13 6l5 5"/></svg>
+                                    </a>
                                     @if (! auth()->user()->is($user))
                                         <form
                                             action="{{ route('admin.users.destroy', $user) }}"
@@ -89,7 +99,9 @@
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-danger">Eliminar</button>
+                                            <button type="submit" class="btn-danger user-action" aria-label="Eliminar usuario {{ $user->name }}" title="Eliminar">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7M14 10v7"/></svg>
+                                            </button>
                                         </form>
                                     @endif
                                 </div>

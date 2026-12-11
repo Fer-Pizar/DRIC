@@ -39,6 +39,24 @@
         }
     </style>
     @include('admin.partials.management-styles')
+    <style>
+        .admin-management-view .row-actions .role-action { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+        .admin-management-view .row-actions .role-action.btn-edit { color: #367bb5; }
+        .admin-management-view .row-actions .role-action.btn-danger { color: #c43c4a; }
+        .admin-management-view .row-actions .role-action.btn-edit:hover { background: #eef4fa; }
+        .admin-management-view .row-actions .role-action.btn-danger:hover { background: #fbf0f2; }
+        .role-action svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .role-permissions { width: 240px; max-width: 100%; }
+        .role-permissions summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; box-sizing: border-box; padding: 10px 14px; border: 1px solid #dce8f4; border-radius: 11px; background: #f5f8fc; color: #285176; font-weight: 600; cursor: pointer; list-style: none; }
+        .role-permissions summary::-webkit-details-marker { display: none; }
+        .role-permissions summary:hover { background: #eef4fa; }
+        .role-permissions summary:focus-visible { outline: 3px solid #5ca6e9; outline-offset: 3px; }
+        .role-permissions summary svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .role-permissions[open] summary svg { transform: rotate(180deg); }
+        .role-permissions ul { display: grid; gap: 0; max-height: 240px; overflow-y: auto; overscroll-behavior: contain; margin: 8px 0 0; padding: 6px 14px; border: 1px solid #e2e9f1; border-radius: 11px; background: #fff; list-style: none; }
+        .role-permissions li { padding: 9px 0; overflow-wrap: anywhere; }
+        .role-permissions li + li { border-top: 1px solid #edf1f6; }
+    </style>
 </head>
 <body class="admin-content-view admin-management-view">
     @include('admin.partials.content-start', ['workspaceTitle' => 'Roles y permisos', 'workspaceParentLabel' => 'Roles y permisos', 'workspaceParentRoute' => 'admin.roles.index'])
@@ -83,16 +101,26 @@
                             <td class="muted">{{ $roleData['description'] ?? 'Rol personalizado.' }}</td>
                             <td>{{ $role->users_count }}</td>
                             <td>
-                                <div class="chips">
-                                    @foreach ($role->permissions as $permission)
-                                        <span class="chip">{{ $permissionLabels[$permission->name] ?? $permission->name }}</span>
-                                    @endforeach
-                                </div>
+                                <details class="role-permissions">
+                                    <summary aria-label="Ver permisos de {{ $roleData['label'] ?? $role->name }}">
+                                        <span>{{ $role->permissions->count() }} {{ $role->permissions->count() === 1 ? 'permiso activo' : 'permisos activos' }}</span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                    </summary>
+                                    <ul>
+                                        @forelse ($role->permissions as $permission)
+                                            <li>{{ $permissionLabels[$permission->name] ?? $permission->name }}</li>
+                                        @empty
+                                            <li class="muted">Sin permisos asignados.</li>
+                                        @endforelse
+                                    </ul>
+                                </details>
                             </td>
                             <td>
                                 <div class="row-actions">
                                     @if ($role->name !== 'Admin')
-                                        <a href="{{ route('admin.roles.edit', $role) }}" class="btn-edit">Editar</a>
+                                        <a href="{{ route('admin.roles.edit', $role) }}" class="btn-edit role-action" aria-label="Editar rol {{ $roleData['label'] ?? $role->name }}" title="Editar">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3ZM13 6l5 5"/></svg>
+                                        </a>
                                     @endif
                                     @if ($role->name !== 'Admin' && $role->users_count === 0)
                                         <form
@@ -102,7 +130,9 @@
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-danger">Eliminar</button>
+                                            <button type="submit" class="btn-danger role-action" aria-label="Eliminar rol {{ $roleData['label'] ?? $role->name }}" title="Eliminar">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7M14 10v7"/></svg>
+                                            </button>
                                         </form>
                                     @elseif ($role->name === 'Admin')
                                         <span class="muted">Protegido</span>

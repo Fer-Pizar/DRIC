@@ -7,6 +7,35 @@ use Tests\TestCase;
 
 class AdminSpanishMessagesTest extends TestCase
 {
+    public function test_robot_error_previews_preserve_their_illustrations_and_only_work_locally(): void
+    {
+        $environment = app()->environment();
+        app()->instance('env', 'local');
+        try {
+            foreach ([403 => 'robotcito-doubtful.png', 404 => 'robotcito.png', 419 => 'robotcito.png'] as $status => $image) {
+                $this->get('/admin/error-preview/'.$status)->assertStatus($status)
+                    ->assertSee('images/errors/'.$image, false)
+                    ->assertSee('#14324b', false);
+            }
+            app()->instance('env', 'production');
+            $this->get('/admin/error-preview/403')->assertNotFound();
+        } finally {
+            app()->instance('env', $environment);
+        }
+    }
+
+    public function test_reset_address_without_token_reuses_robot_error_without_changing_reset_links(): void
+    {
+        $this->get('/admin/password/reset')->assertStatus(405)
+            ->assertSee('No encontramos esta página.')
+            ->assertSee('images/errors/robotcito.png', false);
+        $this->getJson('/admin/password/reset')->assertStatus(405)
+            ->assertJsonPath('message', 'Esta acción no está disponible.');
+        $this->get('/admin/password/reset/example-token?email=preview%40example.com')->assertOk()
+            ->assertSee('Elegir nueva contraseña')
+            ->assertSee('name="token" value="example-token"', false);
+    }
+
     public function test_admin_default_validation_stays_spanish_with_english_preferences(): void
     {
         config(['app.locale' => 'en', 'app.fallback_locale' => 'en']);

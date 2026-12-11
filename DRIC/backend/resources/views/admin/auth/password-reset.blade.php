@@ -175,10 +175,32 @@
             }
         }
     </style>
+    @include('admin.auth.presentation-styles')
+    <style>
+        .badge { width: 46px; height: 46px; margin-bottom: 22px; border: 1px solid #dce5ee; border-radius: 13px; background: #f5f8fc; color: #285176; }
+        .card h1 { margin-bottom: 18px; }
+        .card > p { margin-bottom: 28px; color: #738093; font-size: 14px; line-height: 1.8; text-align: justify; }
+        .card input[type="email"], .card input[type="password"] { width: 100%; margin-bottom: 24px; }
+        .actions { gap: 12px; margin-top: 4px; }
+        .btn { min-height: 50px; padding: 13px 14px; border-radius: 10px; font-size: 13px; font-weight: 550; line-height: 1.4; transition: background 0.18s ease; }
+        .btn:hover { transform: none; }
+        .btn-primary { background: #184570; box-shadow: 0 4px 10px #18457012; }
+        .btn-primary:hover { background: #153553; }
+        .btn-secondary { border-color: #dce5ee; background: #f7f9fc; color: #52657a; box-shadow: none; }
+        .btn-secondary:hover { background: #eef3f8; box-shadow: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .btn { transition: none; }
+        }
+    </style>
 </head>
 
 <body>
+<div class="login-layout">
+@include('admin.auth.institution-panel')
 <main class="card">
+    <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
     <h1>Elegir nueva contraseña</h1>
     <p>Usa al menos 12 caracteres. El enlace vence y se puede utilizar una sola vez.</p>
     <form method="POST" action="{{ route('admin.password.update') }}">
@@ -192,10 +214,11 @@
         <input id="password_confirmation" name="password_confirmation" type="password" minlength="12" maxlength="255" autocomplete="new-password" required>
         @foreach ($errors->all() as $error)<p class="error" role="alert">{{ $error }}</p>@endforeach
         <div class="actions">
-            <a href="{{ route('admin.password.request') }}">Solicitar otro enlace</a>
+            <a class="btn btn-secondary" href="{{ route('admin.password.request') }}">Solicitar otro enlace</a>
             <button class="btn btn-primary" type="submit">Guardar contraseña</button>
         </div>
     </form>
 </main>
+</div>
 </body>
 </html>

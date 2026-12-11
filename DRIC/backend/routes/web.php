@@ -4,6 +4,11 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\PasswordRecoveryController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/admin/error-preview/{status}', function (string $status) {
+    abort_unless(app()->environment('local'), 404);
+    return response()->view('errors.'.$status, [], (int) $status);
+})->whereIn('status', ['403', '404', '419']);
+
 Route::get('/', function () {
     return auth()->check()
         ? redirect()->route('admin.dashboard')

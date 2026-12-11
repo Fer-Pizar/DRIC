@@ -22,11 +22,11 @@
             --green: #047857;
         }
 
-        * {
+        .profile-content * {
             box-sizing: border-box;
         }
 
-        body {
+        body.admin-profile-view {
             margin: 0;
             min-height: 100vh;
             padding: 32px;
@@ -38,12 +38,12 @@
             font-family: Arial, sans-serif;
         }
 
-        .shell {
+        .profile-content .shell {
             max-width: 980px;
             margin: 0 auto;
         }
 
-        .topbar {
+        .profile-content .topbar {
             display: flex;
             justify-content: space-between;
             gap: 16px;
@@ -51,7 +51,7 @@
             margin-bottom: 18px;
         }
 
-        .eyebrow {
+        .profile-content .eyebrow {
             margin: 0 0 8px;
             color: var(--blue);
             font-size: 13px;
@@ -60,40 +60,40 @@
             text-transform: uppercase;
         }
 
-        h1 {
+        .profile-content h1 {
             margin: 0;
             font-size: clamp(34px, 5vw, 54px);
             line-height: 1;
             letter-spacing: -0.04em;
         }
 
-        .layout {
+        .profile-content .layout {
             display: grid;
             grid-template-columns: 300px minmax(0, 1fr);
             gap: 18px;
         }
 
-        .panel,
-        .form-card,
-        .alert {
+        .profile-content .panel,
+        .profile-content .form-card,
+        .profile-content .alert {
             border: 1px solid rgba(22, 65, 148, 0.10);
             border-radius: 24px;
             background: rgba(255, 255, 255, 0.92);
             box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
         }
 
-        .panel {
+        .profile-content .panel {
             padding: 24px;
             align-self: start;
         }
 
-        .avatar-wrap {
+        .profile-content .avatar-wrap {
             position: relative;
             width: fit-content;
             margin: 0 auto 14px;
         }
 
-        .avatar {
+        .profile-content .avatar {
             width: 138px;
             height: 138px;
             margin: 0;
@@ -106,7 +106,7 @@
             box-shadow: 0 18px 34px rgba(22, 65, 148, 0.24);
         }
 
-        .avatar img {
+        .profile-content .avatar img {
             display: block;
             inset: 0;
             position: absolute;
@@ -115,7 +115,7 @@
             object-fit: cover;
         }
 
-        .avatar svg {
+        .profile-content .avatar svg {
             left: 50%;
             position: absolute;
             top: 50%;
@@ -124,15 +124,15 @@
             height: 54px;
         }
 
-        .avatar img:not(.is-hidden) + svg {
+        .profile-content .avatar img:not(.is-hidden) + svg {
             display: none;
         }
 
-        .avatar img.is-hidden {
+        .profile-content .avatar img.is-hidden {
             display: none;
         }
 
-        .photo-remove {
+        .profile-content .photo-remove {
             position: absolute;
             top: 3px;
             right: 3px;
@@ -148,8 +148,8 @@
             box-shadow: 0 8px 18px rgba(220, 38, 38, 0.26);
         }
 
-        .photo-remove::before,
-        .photo-remove::after {
+        .profile-content .photo-remove::before,
+        .profile-content .photo-remove::after {
             content: "";
             position: absolute;
             left: 50%;
@@ -161,44 +161,44 @@
             transform-origin: center;
         }
 
-        .photo-remove::before {
+        .profile-content .photo-remove::before {
             transform: translate(-50%, -50%) rotate(45deg);
         }
 
-        .photo-remove::after {
+        .profile-content .photo-remove::after {
             transform: translate(-50%, -50%) rotate(-45deg);
         }
 
-        .photo-remove[hidden] {
+        .profile-content .photo-remove[hidden] {
             display: none;
         }
 
-        .photo-remove svg {
+        .profile-content .photo-remove svg {
             display: none;
         }
 
-        .profile-photo-tools {
+        .profile-content .profile-photo-tools {
             display: grid;
             gap: 8px;
             justify-items: center;
             margin: 0 auto 18px;
         }
 
-        .panel h2 {
+        .profile-content .panel h2 {
             margin: 0;
             text-align: center;
             font-size: 22px;
             line-height: 1.2;
         }
 
-        .panel p {
+        .profile-content .panel p {
             margin: 8px 0 0;
             color: var(--muted);
             text-align: center;
             line-height: 1.5;
         }
 
-        .role-pill {
+        .profile-content .role-pill {
             width: fit-content;
             margin: 18px auto 0;
             padding: 8px 12px;
@@ -210,35 +210,35 @@
             text-transform: uppercase;
         }
 
-        .form-card {
+        .profile-content .form-card {
             padding: 26px;
         }
 
-        .grid {
+        .profile-content .grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             column-gap: 16px;
             row-gap: 20px;
         }
 
-        .field {
+        .profile-content .field {
             display: grid;
             gap: 8px;
             align-content: start;
         }
 
-        .field.full {
+        .profile-content .field.full {
             grid-column: 1 / -1;
         }
 
-        label {
+        .profile-content label {
             color: var(--blue-dark);
             font-size: 13px;
             font-weight: 900;
             text-transform: uppercase;
         }
 
-        input {
+        .profile-content input {
             display: block;
             width: 100%;
             min-height: 48px;
@@ -250,23 +250,23 @@
             font-size: 16px;
         }
 
-        input:focus {
+        .profile-content input:focus {
             outline: 3px solid rgba(22, 65, 148, 0.14);
             border-color: rgba(22, 65, 148, 0.45);
         }
 
-        input[type="file"] {
+        .profile-content input[type="file"] {
             padding: 11px;
             color: var(--muted);
         }
 
-        .photo-control {
+        .profile-content .photo-control {
             display: grid;
             gap: 8px;
             justify-items: center;
         }
 
-        .photo-input {
+        .profile-content .photo-input {
             position: absolute;
             width: 1px;
             height: 1px;
@@ -275,7 +275,7 @@
             white-space: nowrap;
         }
 
-        .photo-picker {
+        .profile-content .photo-picker {
             width: 138px;
             min-height: 38px;
             padding: 7px 11px;
@@ -283,38 +283,38 @@
             font-size: 13px;
         }
 
-        .hint {
+        .profile-content .hint {
             margin: 0;
             color: var(--muted);
             font-size: 13px;
             line-height: 1.5;
         }
 
-        .password-row {
+        .profile-content .password-row {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             column-gap: 16px;
             row-gap: 8px;
         }
 
-        .password-row .hint {
+        .profile-content .password-row .hint {
             grid-column: 1 / -1;
         }
 
-        .error {
+        .profile-content .error {
             color: var(--red);
             font-size: 13px;
             font-weight: 700;
         }
 
-        .alert {
+        .profile-content .alert {
             margin-bottom: 18px;
             padding: 14px 16px;
             color: var(--green);
             font-weight: 800;
         }
 
-        .actions {
+        .profile-content .actions {
             width: min(100%, 360px);
             margin: 22px 0 0 auto;
             display: grid;
@@ -322,7 +322,7 @@
             gap: 10px;
         }
 
-        .btn {
+        .profile-content .btn {
             width: 100%;
             min-height: 48px;
             box-sizing: border-box;
@@ -344,12 +344,12 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
-        .btn.photo-remove {
+        .profile-content .btn.photo-remove {
             width: 24px;
             min-height: 24px;
         }
 
-        .btn.photo-picker {
+        .profile-content .btn.photo-picker {
             width: 138px;
             min-height: 38px;
             padding: 7px 11px;
@@ -357,30 +357,30 @@
             font-size: 13px;
         }
 
-        .topbar > .btn {
+        .profile-content .topbar > .btn {
             width: auto;
             min-width: 170px;
             min-height: 46px;
             padding: 12px 16px;
         }
 
-        .btn:hover {
+        .profile-content .btn:hover {
             transform: translateY(-2px);
         }
 
-        .btn-primary {
+        .profile-content .btn-primary {
             background: var(--blue);
             color: #fff;
             box-shadow: 0 14px 28px rgba(22, 65, 148, 0.22);
         }
 
-        .btn-secondary {
+        .profile-content .btn-secondary {
             border: 1px solid rgba(22, 65, 148, 0.14);
             background: #edf2fb;
             color: var(--blue-dark);
         }
 
-        .crop-modal {
+        .profile-content .crop-modal {
             align-items: center;
             background: rgba(2, 6, 23, 0.74);
             display: none;
@@ -391,11 +391,11 @@
             z-index: 50;
         }
 
-        .crop-modal.is-open {
+        .profile-content .crop-modal.is-open {
             display: flex;
         }
 
-        .crop-dialog {
+        .profile-content .crop-dialog {
             width: min(100%, 760px);
             max-height: calc(100vh - 40px);
             overflow: auto;
@@ -406,7 +406,7 @@
             box-shadow: 0 34px 90px rgba(2, 6, 23, 0.34);
         }
 
-        .crop-top {
+        .profile-content .crop-top {
             display: flex;
             gap: 16px;
             justify-content: space-between;
@@ -414,13 +414,13 @@
             margin-bottom: 16px;
         }
 
-        .crop-top h2 {
+        .profile-content .crop-top h2 {
             margin: 0 0 6px;
             font-size: 24px;
             line-height: 1.1;
         }
 
-        .crop-stage {
+        .profile-content .crop-stage {
             align-items: center;
             background: #020617;
             border-radius: 18px;
@@ -432,7 +432,7 @@
             touch-action: none;
         }
 
-        .crop-frame {
+        .profile-content .crop-frame {
             width: min(100%, 420px);
             aspect-ratio: 1 / 1;
             border: 2px solid #fff;
@@ -443,11 +443,11 @@
             position: relative;
         }
 
-        .crop-frame.is-dragging {
+        .profile-content .crop-frame.is-dragging {
             cursor: grabbing;
         }
 
-        .crop-frame img {
+        .profile-content .crop-frame img {
             left: 50%;
             max-width: none;
             position: absolute;
@@ -457,7 +457,7 @@
             -webkit-user-drag: none;
         }
 
-        .crop-controls {
+        .profile-content .crop-controls {
             align-items: center;
             display: grid;
             gap: 12px;
@@ -465,12 +465,12 @@
             margin: 16px 0;
         }
 
-        .crop-controls input {
+        .profile-content .crop-controls input {
             min-height: 0;
             padding: 0;
         }
 
-        .crop-actions {
+        .profile-content .crop-actions {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
@@ -478,7 +478,7 @@
             width: min(100%, 360px);
         }
 
-        svg {
+        .profile-content svg {
             width: 22px;
             height: 22px;
             stroke: currentColor;
@@ -489,40 +489,44 @@
         }
 
         @media (max-width: 820px) {
-            body {
+            body.admin-profile-view {
                 padding: 20px;
             }
 
-            .topbar,
-            .layout,
-            .grid {
+            .profile-content .topbar,
+            .profile-content .layout,
+            .profile-content .grid {
                 grid-template-columns: 1fr;
             }
 
-            .topbar {
+            .profile-content .topbar {
                 align-items: stretch;
                 flex-direction: column;
             }
 
-            .btn,
-            .actions {
+            .profile-content .btn,
+            .profile-content .actions {
                 width: 100%;
             }
 
-            .password-row,
-            .actions,
-            .crop-actions {
+            .profile-content .password-row,
+            .profile-content .actions,
+            .profile-content .crop-actions {
                 grid-template-columns: 1fr;
             }
 
-            .crop-top {
+            .profile-content .crop-top {
                 display: grid;
             }
         }
     </style>
+    @include('admin.partials.content-styles')
+    @include('admin.profile.presentation-styles')
 </head>
-<body>
-    <main class="shell">
+<body class="admin-content-view admin-profile-view">
+    @include('admin.partials.content-start', ['workspaceTitle' => 'Perfil', 'workspaceParentLabel' => 'Perfil'])
+    <div class="profile-content">
+    <main class="shell admin-content-shell" id="dashboard-content" tabindex="-1">
         <div class="topbar">
             <div>
                 <p class="eyebrow">Panel DRIC</p>
@@ -594,13 +598,13 @@
                     <div class="password-row field full">
                         <div class="field">
                             <label for="password">Nueva contrasena</label>
-                            <input id="password" name="password" type="password" autocomplete="new-password">
+                            @include('admin.users.password-field', ['fieldId' => 'password', 'fieldLabel' => 'nueva contraseña', 'fieldAutocomplete' => 'new-password'])
                             @error('password') <div class="error">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="field">
                             <label for="password_confirmation">Confirmar contrasena</label>
-                            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
+                            @include('admin.users.password-field', ['fieldId' => 'password_confirmation', 'fieldLabel' => 'confirmación de contraseña', 'fieldAutocomplete' => 'new-password'])
                         </div>
 
                         <p class="hint">Dejala vacia si no quieres cambiarla.</p>
@@ -646,13 +650,26 @@
         </div>
     </div>
 
+    </div>
+    @include('admin.partials.content-end')
     <script>
+        document.querySelectorAll('.profile-content [data-user-password-toggle]').forEach((toggle) => {
+            const input = document.getElementById(toggle.getAttribute('aria-controls'));
+            toggle.addEventListener('click', () => {
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                toggle.setAttribute('aria-pressed', String(show));
+                toggle.setAttribute('aria-label', `${show ? 'Ocultar' : 'Mostrar'} ${toggle.dataset.fieldLabel}`);
+                input.focus();
+            });
+        });
+
         const fileInput = document.getElementById("profile_photo");
         const photoRemoveInput = document.getElementById("remove_profile_photo");
         const photoRemoveButton = document.getElementById("photo-remove");
         const fileName = document.getElementById("photo-file-name");
         const avatarImage = document.querySelector("[data-avatar-image]");
-        const avatarIcon = document.querySelector(".avatar svg");
+        const avatarIcon = document.querySelector(".profile-content .avatar svg");
         const cropModal = document.getElementById("crop-modal");
         const cropFrame = document.getElementById("crop-frame");
         const cropImage = document.getElementById("crop-image");
@@ -860,6 +877,5 @@
             }
         });
     </script>
-    @include('admin.partials.auto-dismiss-messages')
 </body>
 </html>

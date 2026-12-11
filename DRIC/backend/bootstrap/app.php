@@ -32,6 +32,12 @@ return Application::configure(basePath: dirname(__DIR__))
                 return $response;
             }
 
+            if ($status === 405 && request()->isMethod('GET') && request()->is('admin/password/reset') && !request()->expectsJson()) {
+                $response->setContent(view('errors.404')->render());
+                $response->headers->set('Content-Type', 'text/html; charset=UTF-8');
+                return $response;
+            }
+
             if (!request()->expectsJson() && in_array($status, [403, 404, 419], true)) {
                 return $response;
             }

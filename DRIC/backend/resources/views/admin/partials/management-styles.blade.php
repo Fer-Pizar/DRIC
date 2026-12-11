@@ -27,3 +27,6 @@
         .admin-management-view .table-wrap { margin-top: 18px; }
     }
 </style>
+@if (request()->routeIs('admin.permissions.index', 'admin.roles.create', 'admin.users.create', 'admin.users.edit'))
+    @include('admin.partials.management-detail-styles')
+@endif
