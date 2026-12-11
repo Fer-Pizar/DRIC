@@ -66,4 +66,27 @@ class DashboardPresentationTest extends TestCase
         $this->assertFalse($editor->can('editar.proyectos'));
         $this->assertSame(1, substr_count($response->getContent(), 'action="'.route('admin.logout').'"'));
     }
+
+    public function test_each_editor_profile_has_sidebar_and_keeps_photo_and_update_form(): void
+    {
+        foreach (['Editor_Convenios', 'Editor_Internacionalizacion', 'Editor_Media'] as $role) {
+            $editor = User::factory()->create();
+            $editor->assignRole($role);
+            $response = $this->actingAs($editor)->get(route('admin.profile.edit'));
+            $response->assertOk()->assertSee('id="dashboard-sidebar"', false)
+                ->assertSee('action="'.route('admin.profile.update').'"', false)
+                ->assertSee('enctype="multipart/form-data"', false)
+                ->assertSee('name="profile_photo"', false)
+                ->assertSee('form="profile-form"', false)
+                ->assertSee('id="crop-modal"', false)
+                ->assertDontSee('href="'.route('admin.users.index').'"', false)
+                ->assertDontSee('href="'.route('admin.roles.index').'"', false);
+            preg_match('/<form\b[^>]*>/i', $response->getContent(), $firstForm);
+            $this->assertStringContainsString('id="profile-form"', $firstForm[0]);
+            $this->assertSame(1, substr_count($response->getContent(), 'function scheduleMessageDismissal()'));
+        }
+        $admin = User::factory()->create();
+        $admin->assignRole('Admin');
+        $this->actingAs($admin)->get(route('admin.profile.edit'))->assertForbidden();
+    }
 }

@@ -346,12 +346,15 @@
             }
         }
     </style>
+    @include('admin.auth.presentation-styles')
 </head>
 <body>
     @php
         $securityNotice = session('security_notice');
     @endphp
 
+    <div class="login-layout">
+    @include('admin.auth.institution-panel')
     <main class="card">
         <div class="brand">
             <div class="logo-slot" aria-label="Espacio para el logo DRIC">
@@ -435,6 +438,7 @@
             <button type="submit">Ingresar</button>
         </form>
     </main>
+    </div>
     <script>
         const passwordInput = document.querySelector('#password');
         const passwordToggle = document.querySelector('[data-password-toggle]');

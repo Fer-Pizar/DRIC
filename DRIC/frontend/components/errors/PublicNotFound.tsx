@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Home } from "lucide-react";
+import styles from "./PublicNotFound.module.css";
 
 export default function PublicNotFound() {
   const pathname = usePathname();
@@ -16,6 +18,7 @@ export default function PublicNotFound() {
           "The address may be incomplete, the link may have changed, or the page may no longer be available. You can return to the homepage and continue browsing the DRIC website.",
         back: "Go back",
         home: "Go to homepage",
+        site: "University website",
       }
     : {
         imageAlt: "Robotcito DRIC sin batería",
@@ -24,48 +27,57 @@ export default function PublicNotFound() {
           "La dirección puede estar incompleta, el enlace pudo cambiar o la página ya no está disponible. Puedes volver al inicio y continuar navegando por el sitio DRIC.",
         back: "Volver atrás",
         home: "Ir al inicio",
+        site: "Sitio institucional",
       };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f5f8fd] text-slate-950">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,55,112,0.14),transparent_32rem),radial-gradient(circle_at_86%_80%,rgba(227,6,19,0.09),transparent_30rem),linear-gradient(180deg,#ffffff_0%,#edf3fa_100%)]" />
-
-      <section className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-10 px-6 py-10 md:grid-cols-[0.96fr_1.04fr] md:px-10 lg:px-14">
-        <div className="flex min-h-[360px] items-center justify-center p-8 md:min-h-[620px] lg:p-12">
-          <div className="relative flex aspect-square w-full max-w-[470px] items-center justify-center">
-            <div className="absolute inset-8 rounded-full bg-white/20 blur-3xl" aria-hidden="true" />
-            <img
-              className="relative z-10 h-full max-h-[430px] w-full object-contain drop-shadow-[0_30px_42px_rgba(15,23,42,0.22)]"
+    <main className={styles.page} lang={isEnglish ? "en" : "es"}>
+      <section className={styles.card} aria-labelledby="public-error-title">
+        <div className={styles.visual}>
+          <div className={styles.brand}>
+            <Image className={styles.logo} src="/images/brand/DRIC_logo.png" alt="DRIC" width={58} height={58} unoptimized />
+            <div>
+              <strong>DRIC · UMSS</strong>
+              <span>{copy.site}</span>
+            </div>
+          </div>
+          <div className={styles.illustration}>
+            <Image
+              className={styles.robot}
               src="/images/errors/robotcito-dric.png"
               alt={copy.imageAlt}
+              width={340}
+              height={360}
+              unoptimized
             />
           </div>
         </div>
 
-        <div className="flex flex-col justify-center p-7 md:min-h-[620px] md:p-12 lg:p-16">
-          <h1 className="max-w-2xl text-4xl font-black leading-[1.05] tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
+        <div className={styles.content}>
+          <span className={styles.status}>404</span>
+          <h1 id="public-error-title" className={styles.title}>
             {copy.title}
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg font-semibold leading-8 text-slate-600">
+          <p className={styles.message}>
             {copy.description}
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <div className={styles.actions}>
             <button
               type="button"
               onClick={() => history.back()}
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border border-[#d7e3f4] bg-[#eef3fb] px-5 text-base font-black text-[#003770] transition hover:-translate-y-0.5 hover:border-[#b9cbe4] hover:shadow-xl"
+              className={styles.button}
             >
-              <ArrowLeft aria-hidden="true" className="h-5 w-5" strokeWidth={2.4} />
+              <ArrowLeft aria-hidden="true" size={18} strokeWidth={1.7} />
               {copy.back}
             </button>
 
             <Link
               href={homeHref}
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-[#003770] px-5 text-base font-black text-white shadow-[0_18px_34px_rgba(0,55,112,0.25)] transition hover:-translate-y-0.5 hover:bg-[#0a4d91] hover:shadow-[0_22px_42px_rgba(0,55,112,0.3)]"
+              className={`${styles.button} ${styles.primary}`}
             >
-              <Home aria-hidden="true" className="h-5 w-5" strokeWidth={2.4} />
+              <Home aria-hidden="true" size={18} strokeWidth={1.7} />
               {copy.home}
             </Link>
           </div>

@@ -42,6 +42,16 @@
         }
     </style>
     @include('admin.partials.management-styles')
+    <style>
+        .user-password-field { position: relative; min-width: 0; }
+        .admin-management-view .admin-content-shell .field .user-password-field input { padding-right: 50px; }
+        .user-password-toggle { position: absolute; top: 50%; right: 5px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #738093; transform: translateY(-50%); cursor: pointer; }
+        .user-password-toggle:hover { background: #eef4fa; color: #285176; }
+        .user-password-toggle:focus-visible { outline: 2px solid #6fa0c6; outline-offset: 1px; }
+        .user-password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .user-password-toggle .eye-open, .user-password-toggle[aria-pressed="true"] .eye-closed { display: none; }
+        .user-password-toggle[aria-pressed="true"] .eye-open { display: block; }
+    </style>
 </head>
 <body class="admin-content-view admin-management-view">
     @include('admin.partials.content-start', ['workspaceTitle' => 'Editar usuario', 'workspaceParentLabel' => 'Usuarios', 'workspaceParentRoute' => 'admin.users.index'])
@@ -61,5 +71,17 @@
     </div>
     </main>
     @include('admin.partials.content-end')
+    <script>
+        document.querySelectorAll('[data-user-password-toggle]').forEach((toggle) => {
+            const input = document.getElementById(toggle.getAttribute('aria-controls'));
+            toggle.addEventListener('click', () => {
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                toggle.setAttribute('aria-pressed', String(show));
+                toggle.setAttribute('aria-label', `${show ? 'Ocultar' : 'Mostrar'} ${toggle.dataset.fieldLabel}`);
+                input.focus();
+            });
+        });
+    </script>
 </body>
 </html>
