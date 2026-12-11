@@ -86,6 +86,8 @@
 
         .page-copy {
             margin-bottom: 24px;
+            text-align: justify;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         .security-panel {
@@ -379,7 +381,7 @@
                 <div class="security-panel__note">{{ $securityNotice }}</div>
             </section>
         @else
-            <p class="page-copy">Ingresa con tu correo institucional y contraseña para gestionar el contenido autorizado.</p>
+            <p class="page-copy">Ingresa tu correo y contraseña para gestionar el contenido autorizado.</p>
         @endif
 
         @if (! $securityNotice && session('success'))
