@@ -1,21 +1,18 @@
 # DRIC · UMSS
-## Manual técnico de instalación, publicación y operación
+## Manual técnico de instalación
 
 ### Dirección de Relaciones Internacionales y Convenios
-Universidad Mayor de San Simón · Cochabamba, Bolivia
 
-Documento dirigido al personal de DTIC responsable de infraestructura, despliegue, respaldo y mantenimiento del portal institucional.
+Documento para la infraestructura, despliegue, respaldo y mantenimiento del portal institucional.
 
 | Control documental | Información |
 |---|---|
-| Fecha de revisión | 11 de diciembre de 2026 |
 | Aplicación pública | Next.js y React |
 | Administración y API | Laravel |
 | Base de datos | PostgreSQL |
 | Idiomas públicos | Español e inglés |
 | Idioma administrativo | Español |
 | Entorno de publicación | Servidores institucionales con HTTPS |
-| Alcance | Código local revisado; configuración de producción por completar y validar |
 
 > La publicación comprende dos aplicaciones y un almacenamiento persistente. Copiar únicamente el código o restaurar únicamente PostgreSQL no recupera el servicio completo.
 
@@ -35,7 +32,7 @@ Documento dirigido al personal de DTIC responsable de infraestructura, despliegu
 10. [Pruebas de aceptación](#10-pruebas-de-aceptación)
 11. [Traslado, actualizaciones y recuperación](#11-traslado-actualizaciones-y-recuperación)
 12. [Operación y diagnóstico](#12-operación-y-diagnóstico)
-13. [Entrega formal a DTIC](#13-entrega-formal-a-dtic)
+13. [Puesta en Producción](#13-entrega-formal-a-dtic)
 
 ---
 
@@ -72,10 +69,10 @@ Se propone utilizar dos nombres institucionales:
 
 | Servicio | Dirección ilustrativa |
 |---|---|
-| Sitio público | `https://dric.ejemplo.edu.bo` |
-| Administración y API | `https://dric-admin.ejemplo.edu.bo` |
+| Sitio público | `https://dric.umss.edu.bo/` |
+| Administración y API | `https://dric.umss.edu.bo/admin` |
 
-Estos dominios son ejemplos y deben sustituirse por los nombres aprobados por DTIC.
+Estos dominios son ejemplos y deben sustituirse por los nombres aprobados por la universidad.
 
 El sitio público utiliza rutas como:
 
@@ -161,9 +158,8 @@ Los archivos ignorados por Git no forman parte de una entrega mediante clonació
 | npm local observado | 10.9.3 |
 | PostgreSQL | Motor previsto para la publicación institucional. |
 | Cliente PostgreSQL local observado | 17.4; este dato no identifica la versión del servidor. |
-| Servidor web | Nginx con PHP-FPM, o una infraestructura equivalente adaptada por DTIC. |
 
-Para producción deben utilizarse revisiones con mantenimiento de seguridad vigente. Las versiones locales anteriores documentan el entorno observado; no constituyen una recomendación de mantener indefinidamente esos parches.
+Para producción deben utilizarse revisiones con mantenimiento de seguridad vigente. Las versiones locales anteriores documentan el entorno observado; no constituyen una recomendación de mantenerlos indefinidamente.
 
 El requisito mínimo de Node.js coincide con la documentación de [instalación de Next.js](https://nextjs.org/docs/app/getting-started/installation).
 
@@ -228,7 +224,6 @@ tokenizer
 xml
 ```
 
-Se recomienda habilitar OPcache para PHP-FPM. Las herramientas de pruebas pueden necesitar extensiones adicionales, como `xmlwriter` y `pdo_sqlite`.
 
 La comprobación definitiva de compatibilidad debe realizarse con:
 
@@ -239,8 +234,6 @@ composer check-platform-reqs --no-dev
 ### 2.5. Recursos de infraestructura
 
 El dimensionamiento debe basarse en pruebas de carga y en la cantidad de archivos.
-
-Como punto de partida para un entorno pequeño puede evaluarse una máquina con 2 vCPU y 4 GB de RAM, con capacidad adicional o un entorno separado para compilar Next.js. Esta referencia no representa una medición de capacidad del proyecto.
 
 Se necesita almacenamiento para:
 
@@ -319,7 +312,7 @@ Las rutas, usuarios del sistema y nombres de servicios deben adaptarse al servid
 
 ### 4.1. Preparar los servicios
 
-DTIC debe instalar y mantener:
+Se debe instalar y mantener:
 
 - Nginx.
 - PHP 8.4 con PHP-FPM y extensiones.
@@ -330,7 +323,7 @@ DTIC debe instalar y mantener:
 - Certificados TLS.
 - Herramientas de respaldo y supervisión.
 
-Los nombres de paquetes y repositorios dependen de la distribución Linux. PHP 8.4 puede requerir una fuente de paquetes aprobada por DTIC.
+Los nombres de paquetes y repositorios dependen de la distribución Linux. 
 
 ### 4.2. Verificar herramientas
 
@@ -359,21 +352,19 @@ CREATE DATABASE dric OWNER dric_app ENCODING 'UTF8';
 
 La contraseña se introduce mediante el diálogo de PostgreSQL y se conserva en el gestor institucional de secretos.
 
-La cuenta de aplicación no debe ser superusuario. Debe disponer de los permisos necesarios sobre su base y esquema. Si DTIC separa la cuenta de migraciones de la cuenta de ejecución, debe asignar y documentar los permisos correspondientes.
+La cuenta de aplicación no debe ser superusuario. Debe disponer de los permisos necesarios sobre su base y esquema.
 
 ### 4.4. Red y cifrado
 
 - PostgreSQL debe aceptar conexiones únicamente desde los servidores autorizados.
 - La base no debe exponerse indiscriminadamente a Internet.
-- Las conexiones remotas deben utilizar el cifrado y la verificación de certificados definidos por DTIC.
+- Las conexiones remotas deben utilizar el cifrado y la verificación de certificados definidos por la UMSS.
 - En producción, `DB_SSLMODE` debe corresponder a esa política.
 - Para `verify-full`, deben estar disponibles la cadena de confianza y un nombre de servidor válido.
 
 ### 4.5. Inventario de tablas
 
-La cantidad de tablas debe obtenerse del entorno instalado. La base local revisada anteriormente tenía 24 tablas; una instalación nueva puede incluir además tablas de infraestructura para caché y colas previstas por las migraciones.
-
-No debe eliminarse una tabla únicamente porque no tenga líneas de relación en un ERD. Sesiones, recuperación de contraseñas, caché, migraciones y colas cumplen funciones técnicas.
+La cantidad de tablas debe obtenerse del entorno instalado. 
 
 [Volver al índice](#índice-de-capítulos)
 
@@ -410,7 +401,7 @@ LOG_LEVEL=warning
 
 DB_CONNECTION=pgsql
 DB_HOST=servidor-postgresql.interno
-DB_PORT=5432
+DB_PORT=
 DB_DATABASE=dric
 DB_USERNAME=dric_app
 DB_PASSWORD="SUSTITUIR_POR_SECRETO"
@@ -864,7 +855,7 @@ Debe comprobarse que formularios, redirecciones y enlaces de recuperación se ge
 
 El frontend y el backend utilizan orígenes distintos. Las solicitudes desde el navegador requieren una política CORS compatible.
 
-La configuración predeterminada del framework permite orígenes generales para la API. DTIC puede publicar y ajustar la configuración:
+La configuración predeterminada del framework permite orígenes generales para la API. Se puede publicar y ajustar la configuración:
 
 ```bash
 php artisan config:publish cors
@@ -904,7 +895,7 @@ La aplicación necesita un remitente autorizado por el servidor institucional.
 | `MAIL_FROM_ADDRESS` | Remitente autorizado. |
 | `DRIC_APPOINTMENT_RECIPIENT_EMAIL` | Destinatario de solicitudes de atención. |
 
-Para un servicio con STARTTLS en el puerto 587 se utiliza habitualmente `smtp`. Si DTIC exige TLS implícito en el puerto 465, debe configurar `smtps` y comprobar su compatibilidad con el servicio.
+Para un servicio con STARTTLS en el puerto 587 se utiliza habitualmente `smtp`. Si se exige TLS implícito en el puerto 465, debe configurar `smtps` y comprobar su compatibilidad con el servicio.
 
 No desactivar la validación de certificados para resolver errores de conexión.
 
@@ -1220,7 +1211,7 @@ Estas medidas acompañan al código y no sustituyen la revisión de seguridad de
 
 ---
 
-## 13. Entrega formal a DTIC
+## 13. Despliegue
 
 ### 13.1. Información que debe acompañar la publicación
 
@@ -1238,25 +1229,6 @@ Estas medidas acompañan al código y no sustituyen la revisión de seguridad de
 | Operación | Responsables, monitoreo y canal de incidentes. |
 | Recuperación | Respaldos, prueba de restauración y reversión. |
 | Aceptación | Resultados y pendientes documentados. |
-
-### 13.2. Lista de cierre
-
-- [ ] Se resolvió la desincronización de Composer.
-- [ ] Se corrigió y probó el autoload de validadores de páginas.
-- [ ] Se registró el commit de entrega.
-- [ ] Las dependencias y extensiones están verificadas.
-- [ ] La base y los medios están respaldados.
-- [ ] Los dominios funcionan mediante HTTPS.
-- [ ] Las variables públicas contienen los dominios definitivos.
-- [ ] El frontend fue compilado para el entorno institucional.
-- [ ] Los archivos cargados sobreviven a una publicación.
-- [ ] El correo llega al destinatario autorizado.
-- [ ] La recuperación de contraseña funciona.
-- [ ] Los permisos de administrador y editor fueron comprobados.
-- [ ] Las fechas de certificados coinciden entre panel y sitio.
-- [ ] Las pruebas de escritorio, móvil e iPad están completadas.
-- [ ] Se realizó una restauración de prueba.
-- [ ] Se documentaron responsables y pendientes.
 
 ---
 
