@@ -594,7 +594,7 @@ if (mb_strlen($password) < 12) {
 }
 
 $user = \App\Models\User::create([
-    'name' => 'Responsable DTIC',
+    'name' => 'Responsable',
     'email' => $email,
     'password' => \Illuminate\Support\Facades\Hash::make($password),
 ]);
@@ -1059,7 +1059,7 @@ No incluir contraseñas en comandos que puedan quedar en el historial.
 Los formatos de archivo de `pg_dump` permiten restauración mediante `pg_restore`. Véase [respaldo de PostgreSQL](https://www.postgresql.org/docs/17/app-pgdump.html).
 
 ### 11.2. Respaldo de archivos
-
+t
 ```bash
 tar -czf /ruta-segura/dric-storage.tar.gz -C /srv/dric/repo/DRIC/backend/storage/app public private
 ```
@@ -1151,7 +1151,7 @@ Antes de cada actualización, documentar:
 | Diaria | Resultado de respaldos y capacidad de almacenamiento. |
 | Periódica | Restauración de prueba. |
 | Por publicación | Pruebas funcionales y registro de versiones. |
-| Según política DTIC | Actualización de sistema, PHP, Node.js y dependencias. |
+| Según política | Actualización de sistema, PHP, Node.js y dependencias. |
 | Según política institucional | Revisión de cuentas y permisos. |
 
 ### 12.2. Registros
@@ -1160,7 +1160,7 @@ Antes de cada actualización, documentar:
 |---|---|
 | Next.js | `journalctl -u dric-frontend` |
 | Laravel | `storage/logs/` |
-| Nginx | Registros de acceso y error configurados por DTIC. |
+| Nginx | Registros de acceso y error configurados por la UMSS. |
 | PHP-FPM | Registros del servicio. |
 | SMTP | Trazabilidad del servidor o proveedor institucional. |
 | PostgreSQL | Registros y métricas del servicio. |
@@ -1234,7 +1234,7 @@ Estas medidas acompañan al código y no sustituyen la revisión de seguridad de
 
 ### Custodia institucional
 
-El código, los contenidos y la infraestructura requieren responsables diferenciados: desarrollo mantiene la aplicación; DRIC administra y valida la información publicada; DTIC opera los servicios, las credenciales y la recuperación.
+El código, los contenidos y la infraestructura requieren responsables diferenciados: desarrollo mantiene la aplicación; DRIC administra y valida la información publicada; UMSS opera los servicios, las credenciales y la recuperación.
 
 Los derechos de uso de bibliotecas, tipografías, fotografías, logotipos y documentos deben conservarse con sus licencias o autorizaciones correspondientes. La licencia de una dependencia no determina la titularidad del conjunto del portal.
 
