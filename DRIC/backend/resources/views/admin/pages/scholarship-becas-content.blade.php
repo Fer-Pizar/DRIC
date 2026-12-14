@@ -256,7 +256,10 @@
             </article>
         </template>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.scholarship-becas.edit', $page),
+    ])
 
     <script>
         const template = document.getElementById('item-template').innerHTML;

@@ -284,7 +284,10 @@
             </article>
         </template>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.contact.edit', $page),
+    ])
 
     <script>
         const list = document.getElementById("social-list");

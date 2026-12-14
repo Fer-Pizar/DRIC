@@ -236,7 +236,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.national-foreign-info.edit', $page),
+    ])
 
     <template id="section-template">
         <article class="item-card" data-section-card data-image-card data-crop-aspect="1.8" data-crop-label="Marco ancho 9:5, igual al bloque de imagen de la página pública.">

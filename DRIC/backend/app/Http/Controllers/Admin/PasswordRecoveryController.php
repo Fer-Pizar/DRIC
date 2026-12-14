@@ -25,10 +25,14 @@ class PasswordRecoveryController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'email' => ['required', 'email', 'max:255'],
+            'email' => ['bail', 'required', 'string', 'max:255', 'email', 'regex:/\A[^\s@]+@[^\s@]+\.[^\s@]+\z/', "not_regex:/--|''/"],
         ], [
-            'email.required' => 'El correo electrónico es obligatorio.',
-            'email.email' => 'Ingresa un correo electrónico válido.',
+            'email.required' => 'Ingresa un correo válido.',
+            'email.string' => 'Ingresa un correo válido.',
+            'email.max' => 'Ingresa un correo válido.',
+            'email.email' => 'Ingresa un correo válido.',
+            'email.regex' => 'Ingresa un correo válido.',
+            'email.not_regex' => 'Ingresa un correo válido.',
         ]);
 
         try {

@@ -218,7 +218,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.news.edit', $page),
+    ])
 
     <template id="news-template">
         <div class="news-row">

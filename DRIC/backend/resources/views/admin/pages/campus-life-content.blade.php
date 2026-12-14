@@ -548,7 +548,10 @@
             <div class="media-editor-error" id="media-editor-error"></div>
         </div>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.campus-life.edit', $page),
+    ])
     <script>
         const historyMap = new WeakMap();
         const pendingSnapshots = new WeakMap();

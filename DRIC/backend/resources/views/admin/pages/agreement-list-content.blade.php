@@ -567,7 +567,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.agreement-lists.edit', $list),
+    ])
 
     <template id="document-template">
         <div class="document-row">

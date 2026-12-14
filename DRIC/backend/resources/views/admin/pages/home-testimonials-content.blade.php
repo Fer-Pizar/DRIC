@@ -189,7 +189,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '#testimonials-form',
+        'unsavedSavedUrl' => route('admin.home-testimonials.edit', $page),
+    ])
 
     <template id="testimonial-template">
         <article class="testimonial-card testimonial-row">

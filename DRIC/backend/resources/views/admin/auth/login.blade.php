@@ -397,18 +397,16 @@
         @endif
 
         @if (session('success'))<p role="status">{{ session('success') }}</p>@endif
-        <form method="POST" action="{{ route('admin.login.store') }}">
+        <form method="POST" action="{{ route('admin.login.store') }}" id="admin-login-form" novalidate>
             @csrf
 
             <label for="email">Correo electrónico</label>
-            <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" autofocus required>
-            @error('email')
-                <div class="error">{{ $message }}</div>
-            @enderror
+            <input id="email" name="email" type="email" value="{{ old('email') }}" maxlength="255" autocomplete="email" aria-describedby="login-email-error" aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}" autofocus required>
+            <div class="error" id="login-email-error" role="alert" @unless ($errors->has('email')) hidden @endunless>{{ $errors->first('email') }}</div>
 
             <label for="password">Contraseña</label>
             <div class="password-field">
-                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-error" aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}" required>
                 <button class="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" data-password-toggle>
                     <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 3l18 18"/>
@@ -422,9 +420,7 @@
                     </svg>
                 </button>
             </div>
-            @error('password')
-                <div class="error">{{ $message }}</div>
-            @enderror
+            <div class="error" id="login-password-error" role="alert" @unless ($errors->has('password')) hidden @endunless>{{ $errors->first('password') }}</div>
 
             <div class="remember">
                 <input id="remember" name="remember" type="checkbox" value="1">
@@ -442,6 +438,27 @@
     <script>
         const passwordInput = document.querySelector('#password');
         const passwordToggle = document.querySelector('[data-password-toggle]');
+        const passwordError = document.getElementById('login-password-error');
+        const loginForm = document.getElementById('admin-login-form');
+
+        function validateLoginPassword() {
+            const valid = passwordInput.value.length > 0;
+            passwordError.textContent = valid ? '' : 'Ingresa tu contraseña.';
+            passwordError.hidden = valid;
+            passwordInput.setAttribute('aria-invalid', String(!valid));
+            return valid;
+        }
+
+        passwordInput.addEventListener('blur', validateLoginPassword);
+        passwordInput.addEventListener('input', () => {
+            if (!passwordError.hidden) validateLoginPassword();
+        });
+        loginForm.addEventListener('submit', (event) => {
+            if (!validateLoginPassword()) {
+                event.preventDefault();
+                passwordInput.focus();
+            }
+        });
 
         passwordToggle?.addEventListener('click', () => {
             const isVisible = passwordInput.type === 'text';
@@ -453,5 +470,6 @@
             passwordInput.focus();
         });
     </script>
+    @include('admin.auth.email-validation', ['emailValidationForm' => 'admin-login-form', 'emailValidationError' => 'login-email-error'])
 </body>
 </html>

@@ -39,6 +39,9 @@ class DashboardPresentationTest extends TestCase
             ->assertSee('name="_method" value="PUT"', false)
             ->assertSee('enctype="multipart/form-data"', false)
             ->assertSee('id="logo-media-editor"', false);
+        $response->assertSee('const selector = ".site-configuration form";', false)
+            ->assertSee('const saveTogether = true;', false)
+            ->assertSee('id="admin-shared-logout-form"', false);
 
         $this->assertSame(1, substr_count($response->getContent(), 'action="'.route('admin.logout').'"'));
     }
@@ -61,6 +64,7 @@ class DashboardPresentationTest extends TestCase
             ->assertDontSee('action="'.route('admin.settings.mobile-menu.update').'"', false)
             ->assertDontSee('href="#footer-settings-title"', false)
             ->assertDontSee('href="#mobile-menu-title"', false);
+        $response->assertDontSee('id="admin-unsaved-dialog"', false);
 
         $this->assertTrue($editor->can('editar.convenios'));
         $this->assertFalse($editor->can('editar.proyectos'));

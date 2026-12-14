@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -25,7 +26,7 @@ class SiteSettingController extends Controller
         'footer_social_youtube_url',
     ];
 
-    public function updateTopbarLogo(Request $request): RedirectResponse
+    public function updateTopbarLogo(Request $request): RedirectResponse|JsonResponse
     {
         abort_unless($request->user()?->hasRole('Admin'), 403);
 
@@ -58,29 +59,23 @@ class SiteSettingController extends Controller
         if ($request->boolean('topbar_logo_remove')) {
             SiteSetting::setValue('topbar_logo_path', null);
 
-            return redirect()
-                ->route('admin.dashboard')
-                ->with('success', 'Logo del topbar restablecido al predeterminado.');
+            return $this->saved($request, 'Logo del topbar restablecido al predeterminado.');
         }
 
         if (! $request->hasFile('topbar_logo') && $request->filled('topbar_logo_restore')) {
             SiteSetting::setValue('topbar_logo_path', ltrim((string) $validated['topbar_logo_restore'], '/'));
 
-            return redirect()
-                ->route('admin.dashboard')
-                ->with('success', 'Logo del topbar restaurado correctamente.');
+            return $this->saved($request, 'Logo del topbar restaurado correctamente.');
         }
 
         $path = $validated['topbar_logo']->store('brand', 'public');
 
         SiteSetting::setValue('topbar_logo_path', $path);
 
-        return redirect()
-            ->route('admin.dashboard')
-            ->with('success', 'Logo del topbar actualizado correctamente.');
+        return $this->saved($request, 'Logo del topbar actualizado correctamente.');
     }
 
-    public function updateFooter(Request $request): RedirectResponse
+    public function updateFooter(Request $request): RedirectResponse|JsonResponse
     {
         abort_unless($request->user()?->hasRole('Admin'), 403);
 
@@ -108,12 +103,10 @@ class SiteSettingController extends Controller
             SiteSetting::setValue($key, trim($validated[$key]));
         }
 
-        return redirect()
-            ->route('admin.dashboard')
-            ->with('success', 'Footer actualizado correctamente.');
+        return $this->saved($request, 'Footer actualizado correctamente.');
     }
 
-    public function updateMobileMenu(Request $request): RedirectResponse
+    public function updateMobileMenu(Request $request): RedirectResponse|JsonResponse
     {
         abort_unless($request->user()?->hasRole('Admin'), 403);
 
@@ -159,8 +152,14 @@ class SiteSettingController extends Controller
 
         SiteSetting::setValue('mobile_menu_settings', json_encode($menu, JSON_UNESCAPED_UNICODE));
 
-        return redirect()
-            ->route('admin.dashboard')
-            ->with('success', 'Menu principal actualizado correctamente.');
+        return $this->saved($request, 'Menu principal actualizado correctamente.');
+    }
+
+    private function saved(Request $request, string $message): RedirectResponse|JsonResponse
+    {
+        if ($request->expectsJson()) {
+            return response()->json(['saved' => true, 'message' => $message]);
+        }
+        return redirect()->route('admin.dashboard')->with('success', $message);
     }
 }

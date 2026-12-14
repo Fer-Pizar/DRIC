@@ -709,7 +709,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.presentation.edit', $page),
+    ])
 
     <div class="crop-modal" id="crop-modal" aria-hidden="true">
         <div class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title">

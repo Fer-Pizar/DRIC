@@ -12,7 +12,9 @@ export function appointmentLocalDate(now = new Date()): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
-type ValidationKey = "nameRequired" | "nameLength" | "nameInvalid" | "emailRequired" | "emailInvalid" | "phoneInvalid" | "topicRequired" | "dateInvalid" | "datePast" | "messageRequired" | "messageLength" | "consentRequired";
+type ValidationKey = "nameRequired" | "nameLength" | "nameInvalid" | "emailRequired" | "emailInvalid" | "phoneInvalid" | "topicRequired" | "dateInvalid" | "datePast" | "messageRequired" | "messageLength" | "messageInvalid" | "consentRequired";
+
+const invalidTextSequence = /--|''/;
 
 export function validateAppointment(form: AppointmentFields, topics: readonly string[], today = appointmentLocalDate()) {
   const errors: Record<string, ValidationKey> = {};
@@ -24,10 +26,10 @@ export function validateAppointment(form: AppointmentFields, topics: readonly st
 
   const email = form.email.trim();
   if (!email) errors.email = "emailRequired";
-  else if (email.length > 190 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "emailInvalid";
+  else if (email.length > 190 || invalidTextSequence.test(email) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "emailInvalid";
 
   const phone = form.phone.trim();
-  if (phone && (phone.length > 30 || !/^(?=(?:\D*\d){7,15}\D*$)\+?[0-9 ()-]+$/.test(phone))) errors.phone = "phoneInvalid";
+  if (phone && (phone.length > 30 || invalidTextSequence.test(phone) || !/^(?=(?:\D*\d){7,15}\D*$)\+?[0-9 ()-]+$/.test(phone))) errors.phone = "phoneInvalid";
   if (!topics.includes(form.topic)) errors.topic = "topicRequired";
 
   if (form.date) {
@@ -39,6 +41,7 @@ export function validateAppointment(form: AppointmentFields, topics: readonly st
   const message = form.message.trim();
   if (!message) errors.message = "messageRequired";
   else if (Array.from(message).length > 3000) errors.message = "messageLength";
+  else if (invalidTextSequence.test(message)) errors.message = "messageInvalid";
   if (!form.consent) errors.consent = "consentRequired";
   return errors;
 }
