@@ -20,12 +20,16 @@ class AuthController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['bail', 'required', 'string', 'max:255', 'email', 'regex:/\A[^\s@]+@[^\s@]+\.[^\s@]+\z/', "not_regex:/--|''/"],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'El correo electrónico es obligatorio.',
-            'email.email' => 'Ingresa un correo electrónico válido.',
-            'password.required' => 'La contraseña es obligatoria.',
+            'email.required' => 'Ingresa un correo válido.',
+            'email.string' => 'Ingresa un correo válido.',
+            'email.max' => 'Ingresa un correo válido.',
+            'email.email' => 'Ingresa un correo válido.',
+            'email.regex' => 'Ingresa un correo válido.',
+            'email.not_regex' => 'Ingresa un correo válido.',
+            'password.required' => 'Ingresa tu contraseña.',
         ]);
 
         $key = 'admin-login:'.hash('sha256', Str::lower($credentials['email']));
@@ -37,7 +41,7 @@ class AuthController extends Controller
             RateLimiter::hit($key, 60);
 
             return back()
-                ->withErrors(['email' => 'Las credenciales no coinciden con nuestros registros.'])
+                ->withErrors(['email' => 'El correo o la contraseña no coinciden con nuestros registros.'])
                 ->onlyInput('email');
         }
 

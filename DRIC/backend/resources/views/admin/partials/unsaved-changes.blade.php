@@ -40,6 +40,8 @@
         const savedUrl = @json($unsavedSuccessUrl);
         const saved = @json((bool) session('success') && ! $errors->any());
         const invalid = @json($errors->any());
+        const saveTogether = @json($unsavedSaveTogether ?? false);
+        const invalidFields = @json($errors->keys());
         const dialog = document.getElementById('admin-unsaved-dialog');
         const cancel = dialog.querySelector('[data-unsaved-cancel]');
         const confirm = dialog.querySelector('[data-unsaved-confirm]');
@@ -60,24 +62,46 @@
         function initialize() {
             const pending = readPending();
             if (pending && saved && location.href.split('#')[0] === pending.savedUrl) {
-                if (pending.logout) {
-                    document.getElementById('admin-shared-logout-form')?.requestSubmit();
-                } else {
-                    location.replace(pending.destination);
+                if (pending.guardId) {
+                    try {
+                        sessionStorage.setItem('dric-admin-saved:'+pending.guardId, '1');
+                    } catch {}
                 }
-                return;
+                if (!pending.stay) {
+                    if (pending.historyBack) {
+                        history.go(-3);
+                    } else if (pending.logout) {
+                        document.getElementById('admin-shared-logout-form')?.requestSubmit();
+                    } else {
+                        location.replace(pending.destination);
+                    }
+                    return;
+                }
             }
 
-            const form = selector ? document.querySelector(selector) : null;
+            const forms = selector ? Array.from(document.querySelectorAll(selector)) : [];
+            const form = forms[0];
             if (!form) return;
 
             const files = new WeakMap();
             let nextFile = 0;
             let leaving = false;
             let destination = null;
+            const guardId = history.state?.dricUnsavedGuard || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            let guardedHistory = history.state?.dricUnsavedGuard === guardId;
+            let restoringHistory = false;
+            let submittedSnapshot = null;
+            let invalidState = invalid;
+            let preparingForm = null;
+            let preparedData = null;
+            let saving = false;
+            const invalidForms = new Set(forms.filter((target) => Array.from(target.elements).some((field) => {
+                const name = (field.name || '').replace(/\[([^\]]*)\]/g, '.$1').replace(/\.$/, '');
+                return name && invalidFields.some((key) => key === name || key.startsWith(name+'.') || name.startsWith(key+'.'));
+            })));
 
-            function snapshot() {
-                const values = Array.from(form.elements).filter((field) => {
+            function snapshot(target = form) {
+                const values = Array.from(target.elements).filter((field) => {
                     return field.name && !field.disabled && !['_token', '_method'].includes(field.name)
                         && !['submit', 'button', 'reset'].includes(field.type);
                 }).map((field) => {
@@ -91,14 +115,60 @@
                     if (field.multiple && field.options) return [field.name, Array.from(field.selectedOptions).map((option) => option.value)];
                     return [field.name, field.value];
                 });
-                form.querySelectorAll('[contenteditable="true"]').forEach((editor) => values.push(['editor', editor.innerHTML]));
+                target.querySelectorAll('[contenteditable="true"]').forEach((editor) => values.push(['editor', editor.innerHTML]));
                 return JSON.stringify(values);
             }
 
-            const baseline = snapshot();
-            const changed = () => invalid || snapshot() !== baseline;
+            let baseline = forms.map((target) => snapshot(target));
+            const dirtyForms = () => forms.filter((target, index) => invalidForms.has(target) || snapshot(target) !== baseline[index]);
+            const changed = () => saveTogether ? dirtyForms().length > 0 : invalidState || snapshot() !== baseline[0];
+
+            function guardHistory() {
+                if (guardedHistory || leaving || history.length < 2 || !changed()) return;
+                const state = history.state && typeof history.state === 'object' ? history.state : {};
+                try {
+                    history.replaceState({ ...state, dricUnsavedBase: guardId }, '', location.href);
+                    history.pushState({ ...state, dricUnsavedGuard: guardId }, '', location.href);
+                    guardedHistory = true;
+                } catch {}
+            }
+
+            function scheduleHistoryGuard(event) {
+                if (forms.some((target) => event.target.form === target || target.contains(event.target))) queueMicrotask(guardHistory);
+            }
+
+            document.addEventListener('input', scheduleHistoryGuard, true);
+            document.addEventListener('change', scheduleHistoryGuard, true);
+            const observer = new MutationObserver(guardHistory);
+            forms.forEach((target) => observer.observe(target, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['name', 'value', 'checked', 'disabled'],
+            }));
+            window.addEventListener('popstate', (event) => {
+                if (!guardedHistory || leaving) return;
+                if (restoringHistory) {
+                    restoringHistory = false;
+                    if (event.state?.dricUnsavedGuard === guardId) {
+                        if (changed()) ask({ url: location.href, historyBack: true });
+                        else history.go(-2);
+                    }
+                    return;
+                }
+                if (event.state?.dricUnsavedBase !== guardId) return;
+                if (!changed()) {
+                    history.back();
+                    return;
+                }
+                restoringHistory = true;
+                history.forward();
+            });
+            guardHistory();
 
             function close() {
+                if (saving) return;
                 destination = null;
                 dialog.close();
             }
@@ -110,9 +180,85 @@
             }
 
             cancel.addEventListener('click', close);
-            dialog.addEventListener('cancel', () => { destination = null; });
+            dialog.addEventListener('cancel', (event) => {
+                if (saving) event.preventDefault();
+                else destination = null;
+            });
+
+            async function savePendingForms() {
+                const target = destination;
+                const pendingForms = dirtyForms();
+                if (target.submittedForm && !pendingForms.includes(target.submittedForm)) pendingForms.push(target.submittedForm);
+                for (const pendingForm of pendingForms) {
+                    if (!pendingForm.checkValidity()) {
+                        close();
+                        pendingForm.reportValidity();
+                        return;
+                    }
+                }
+                saving = true;
+                confirm.disabled = true;
+                cancel.disabled = true;
+                confirm.textContent = 'Guardando…';
+                try {
+                    for (const pendingForm of pendingForms) {
+                        preparingForm = pendingForm;
+                        preparedData = null;
+                        const submitter = Array.from(pendingForm.elements).find((field) => field.type === 'submit' && !field.disabled);
+                        pendingForm.requestSubmit(submitter);
+                        preparingForm = null;
+                        if (!preparedData) throw new Error('No se pudo preparar el guardado. Revisa los campos e inténtalo nuevamente.');
+                        const response = await fetch(pendingForm.action, {
+                            method: pendingForm.method.toUpperCase(),
+                            body: preparedData,
+                            credentials: 'same-origin',
+                            headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                        });
+                        const result = await response.json();
+                        if (!response.ok || result.saved !== true) {
+                            const messages = Object.values(result.errors || {}).flat();
+                            throw new Error(messages[0] || result.message || 'No se pudieron guardar todos los cambios. Revisa los campos e inténtalo nuevamente.');
+                        }
+                        baseline[forms.indexOf(pendingForm)] = snapshot(pendingForm);
+                        invalidForms.delete(pendingForm);
+                    }
+                    invalidState = false;
+                    if (target.stay) {
+                        saving = false;
+                        close();
+                        const notice = document.createElement('div');
+                        notice.className = 'notice';
+                        notice.setAttribute('role', 'status');
+                        notice.textContent = 'Los cambios pendientes se guardaron correctamente.';
+                        document.getElementById('dashboard-content').prepend(notice);
+                        window.setTimeout(() => notice.remove(), 60000);
+                    } else {
+                        leaving = true;
+                        if (target.historyBack) history.go(-2);
+                        else if (target.logout) document.getElementById('admin-shared-logout-form').requestSubmit();
+                        else location.assign(target.url);
+                    }
+                } catch (failure) {
+                    error.textContent = failure instanceof SyntaxError || failure instanceof TypeError
+                        ? 'No se pudo confirmar el guardado. Conservamos los cambios pendientes; vuelve a intentarlo.'
+                        : failure.message;
+                    error.hidden = false;
+                } finally {
+                    preparingForm = null;
+                    preparedData = null;
+                    saving = false;
+                    confirm.disabled = false;
+                    cancel.disabled = false;
+                    confirm.textContent = 'Confirmar';
+                }
+            }
+
             confirm.addEventListener('click', () => {
-                if (!destination) return;
+                if (!destination || saving) return;
+                if (saveTogether) {
+                    savePendingForms();
+                    return;
+                }
                 if (!form.reportValidity()) {
                     close();
                     form.reportValidity();
@@ -122,6 +268,8 @@
                     sessionStorage.setItem(storageKey, JSON.stringify({
                         destination: destination.url,
                         logout: destination.logout || false,
+                        historyBack: destination.historyBack || false,
+                        guardId,
                         savedUrl: new URL(savedUrl, location.href).href.split('#')[0],
                         created: Date.now(),
                     }));
@@ -152,13 +300,39 @@
                     ask({ url: location.href, logout: true });
                     return;
                 }
-                if (event.target !== form) return;
+                if (!forms.includes(event.target)) return;
+                if (saveTogether) {
+                    if (preparingForm === event.target) {
+                        if (!event.defaultPrevented) {
+                            preparedData = event.submitter ? new FormData(event.target, event.submitter) : new FormData(event.target);
+                            event.preventDefault();
+                        }
+                        return;
+                    }
+                    if (!event.defaultPrevented && dirtyForms().some((target) => target !== event.target)) {
+                        event.preventDefault();
+                        ask({ url: location.href, stay: true, submittedForm: event.target });
+                        return;
+                    }
+                }
                 queueMicrotask(() => {
                     if (event.defaultPrevented) {
                         sessionStorage.removeItem(storageKey);
                         return;
                     }
                     leaving = true;
+                    submittedSnapshot = forms.map((target) => snapshot(target));
+                    try {
+                        if (!sessionStorage.getItem(storageKey)) {
+                            sessionStorage.setItem(storageKey, JSON.stringify({
+                                destination: new URL(savedUrl, location.href).href,
+                                savedUrl: new URL(savedUrl, location.href).href.split('#')[0],
+                                guardId,
+                                stay: true,
+                                created: Date.now(),
+                            }));
+                        }
+                    } catch {}
                     confirm.disabled = true;
                     cancel.disabled = true;
                     confirm.textContent = 'Guardando…';
@@ -176,9 +350,17 @@
                 cancel.disabled = false;
                 confirm.textContent = 'Confirmar';
                 if (event.persisted) {
+                    try {
+                        if (submittedSnapshot && sessionStorage.getItem('dric-admin-saved:'+guardId)) {
+                            baseline = submittedSnapshot;
+                            invalidState = false;
+                            sessionStorage.removeItem('dric-admin-saved:'+guardId);
+                        }
+                    } catch {}
                     destination = null;
                     if (dialog.open) dialog.close();
                 }
+                guardHistory();
             });
         }
 

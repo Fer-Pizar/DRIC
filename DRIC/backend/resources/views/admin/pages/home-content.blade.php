@@ -398,7 +398,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '#home-form',
+        'unsavedSavedUrl' => route('admin.pages.home.edit', $page),
+    ])
 
     <template id="faq-template">
         <article class="item-card faq-row">

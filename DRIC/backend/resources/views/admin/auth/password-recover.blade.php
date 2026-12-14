@@ -210,14 +210,12 @@
             <div class="alert">{{ session('success') }}</div>
         @endif
 
-        <form method="POST" action="{{ route('admin.password.email') }}">
+        <form method="POST" action="{{ route('admin.password.email') }}" id="password-recovery-form" novalidate>
             @csrf
 
             <label for="email">Correo del panel</label>
-            <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" autofocus required>
-            @error('email')
-                <div class="error">{{ $message }}</div>
-            @enderror
+            <input id="email" name="email" type="email" value="{{ old('email') }}" maxlength="255" autocomplete="email" aria-describedby="recovery-email-error" aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}" autofocus required>
+            <div class="error" id="recovery-email-error" role="alert" @unless ($errors->has('email')) hidden @endunless>{{ $errors->first('email') }}</div>
 
             <div class="actions">
                 <a class="btn btn-secondary" href="{{ route('login') }}">
@@ -232,5 +230,6 @@
         </form>
     </main>
     </div>
+    @include('admin.auth.email-validation', ['emailValidationForm' => 'password-recovery-form', 'emailValidationError' => 'recovery-email-error'])
 </body>
 </html>

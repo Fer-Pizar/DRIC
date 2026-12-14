@@ -22,12 +22,13 @@ const content = {
     name: "Nombre completo",
     nameRequired: "Escribe tu nombre completo.",
     nameLength: "El nombre debe tener entre 3 y 50 caracteres.",
-    nameInvalid: "Usa solo letras y espacios en el nombre, sin números ni caracteres especiales.",
-    phoneInvalid: "Ingresa entre 7 y 15 dígitos. Puedes usar + al inicio, espacios, paréntesis y guiones.",
+    nameInvalid: "Ingresa un nombre válido.",
+    phoneInvalid: "Ingresa un teléfono válido.",
     dateInvalid: "Ingresa una fecha válida.",
     datePast: "Selecciona la fecha de hoy o una posterior, según tu hora local.",
     messageLength: "La consulta no debe superar los 3000 caracteres.",
-    emailRequired: "Escribe tu correo electrónico.",
+    messageInvalid: "Revisa el texto de tu consulta.",
+    emailRequired: "Ingresa un correo válido.",
     emailInvalid: "Ingresa un correo válido.",
     topicRequired: "Selecciona el motivo de la cita.",
     messageRequired: "Describe tu consulta.",
@@ -59,12 +60,13 @@ const content = {
     name: "Full name",
     nameRequired: "Enter your full name.",
     nameLength: "Your name must contain between 3 and 50 characters.",
-    nameInvalid: "Use only letters and spaces in your name, without numbers or special characters.",
-    phoneInvalid: "Enter 7 to 15 digits. A leading +, spaces, parentheses and hyphens are allowed.",
+    nameInvalid: "Enter a valid name.",
+    phoneInvalid: "Enter a valid phone number.",
     dateInvalid: "Enter a valid date.",
     datePast: "Select today or a later date, based on your local time.",
     messageLength: "Your request must not exceed 3000 characters.",
-    emailRequired: "Enter your email address.",
+    messageInvalid: "Review the text of your request.",
+    emailRequired: "Enter a valid email address.",
     emailInvalid: "Enter a valid email address.",
     topicRequired: "Select an appointment topic.",
     messageRequired: "Describe your request.",
@@ -248,7 +250,10 @@ export default function AgendarCitaPage({ params }: Props) {
               <input name="email" autoComplete="email" inputMode="email" maxLength={190} aria-label={t.email} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} required type="email" placeholder={t.email} value={form.email} onChange={(e) => updateField("email", e.target.value)} className="dric-appointment-field min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:px-5 sm:py-4" />
                 {errors.email && <p id="email-error" role="alert" className="mt-2 text-sm text-red-500">{errors.email}</p>}
               </div>
-              <input name="phone" type="tel" autoComplete="tel" maxLength={30} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} aria-label={t.phone} placeholder={t.phone} value={form.phone} onChange={(e) => updateField("phone", e.target.value)} className="dric-appointment-field min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:px-5 sm:py-4" />
+              <div className="min-w-0 [&_input]:w-full">
+                <input name="phone" type="tel" autoComplete="tel" maxLength={30} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} aria-label={t.phone} placeholder={t.phone} value={form.phone} onChange={(e) => updateField("phone", e.target.value)} className="dric-appointment-field min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:px-5 sm:py-4" />
+                {errors.phone && <p id="phone-error" role="alert" className="mt-2 text-sm text-red-500">{errors.phone}</p>}
+              </div>
 
               <Select
                 ref={topicRef}
@@ -302,6 +307,8 @@ export default function AgendarCitaPage({ params }: Props) {
               className="dric-appointment-field mt-4 min-h-44 w-full min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base outline-none focus:border-[#003770] sm:mt-5 sm:px-5 sm:py-4"
             />
 
+            {errors.message && <p id="message-error" role="alert" className="mt-2 text-sm text-red-500">{errors.message}</p>}
+
             <label className="mt-5 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm leading-6 text-white/70 sm:px-5">
               <input
                 required
@@ -316,7 +323,7 @@ export default function AgendarCitaPage({ params }: Props) {
               <span>{t.consent}</span>
             </label>
 
-            {["phone", "topic", "timezone", "message", "consent"].map((field) => errors[field] && (
+            {["topic", "timezone", "consent"].map((field) => errors[field] && (
               <p id={`${field}-error`} key={field} role="alert" className="mt-2 text-sm text-red-500">{errors[field]}</p>
             ))}
 

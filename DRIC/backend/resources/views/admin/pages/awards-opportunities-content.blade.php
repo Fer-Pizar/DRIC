@@ -189,7 +189,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.awards-opportunities.edit', $page),
+    ])
 
     <template id="opportunity-template">
         <article class="item-card" data-opportunity-card>

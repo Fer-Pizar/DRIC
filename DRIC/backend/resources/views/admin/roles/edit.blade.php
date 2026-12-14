@@ -19,6 +19,10 @@
         label.permission { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
         input[type="checkbox"] { margin-top: 2px; }
         .actions { margin-top: 24px; display: flex; gap: 10px; }
+        .role-permissions-form { display: grid; gap: 22px; }
+        .role-permissions-form .permission-group { display: grid; gap: 20px; }
+        .role-permissions-form .permission-group h2 { margin: 0; padding: 0; border: 0; }
+        .role-permissions-form .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
         @media (max-width: 640px) {
             body { padding: 16px; }
             .container { padding: 18px; border-radius: 10px; }
@@ -27,6 +31,7 @@
             .actions { flex-direction: column; }
             .btn { box-sizing: border-box; text-align: center; width: 100%; }
             label.permission { line-height: 1.35; }
+            .role-permissions-form .grid { grid-template-columns: 1fr; }
         }
     </style>
     @include('admin.partials.management-styles')
@@ -43,12 +48,13 @@
             <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary">Volver</a>
         </div>
 
-        <form action="{{ route('admin.roles.update', $role) }}" method="POST">
+        <form class="role-permissions-form" action="{{ route('admin.roles.update', $role) }}" method="POST">
             @csrf
             @method('PUT')
 
             @foreach ($permissions as $group)
-                <h2>{{ $group['label'] }}</h2>
+                <section class="permission-group" aria-labelledby="role-permission-group-{{ $loop->index }}">
+                <h2 id="role-permission-group-{{ $loop->index }}">{{ $group['label'] }}</h2>
                 <div class="grid">
                     @foreach ($group['items'] as $permission => $label)
                         <label class="permission">
@@ -62,6 +68,7 @@
                         </label>
                     @endforeach
                 </div>
+                </section>
             @endforeach
 
             <div class="actions">
@@ -71,6 +78,9 @@
         </form>
     </div>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell .container > form',
+        'unsavedSavedUrl' => route('admin.roles.index'),
+    ])
 </body>
 </html>

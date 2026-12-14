@@ -334,7 +334,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.mobility-programs.detail.edit', $block),
+    ])
 
     <template id="highlight-template"><article class="item-card" data-highlight-card><div class="item-header"><h3>Nuevo dato</h3><button class="btn btn-remove" type="button" data-remove-item>Quitar</button></div><div class="two-grid"><label>Etiqueta en español<input type="text" name="highlights[__INDEX__][label_es]" value=""></label><label>Etiqueta en inglés<input type="text" name="highlights[__INDEX__][label_en]" value=""></label><label>Valor en español<input type="text" name="highlights[__INDEX__][value_es]" value=""></label><label>Valor en inglés<input type="text" name="highlights[__INDEX__][value_en]" value=""></label></div></article></template>
     <template id="section-template"><article class="item-card" data-section-card><div class="item-header"><h3>Nueva sección</h3><button class="btn btn-remove" type="button" data-remove-item>Quitar</button></div><div class="language-grid"><div class="language-card"><h3>Español</h3><label>Título<input type="text" name="sections[__INDEX__][title_es]" value=""></label><label>Contenido<div class="toolbar"><button class="tool-btn" type="button" data-editor-action="bullet">Viñeta</button><button class="tool-btn" type="button" data-editor-action="paragraph">Párrafo</button></div><textarea class="content-editor" name="sections[__INDEX__][content_es]" data-smart-editor></textarea></label></div><div class="language-card"><h3>Inglés</h3><label>Título<input type="text" name="sections[__INDEX__][title_en]" value=""></label><label>Contenido<div class="toolbar"><button class="tool-btn" type="button" data-editor-action="bullet">Viñeta</button><button class="tool-btn" type="button" data-editor-action="paragraph">Párrafo</button></div><textarea class="content-editor" name="sections[__INDEX__][content_en]" data-smart-editor></textarea></label></div></div></article></template>

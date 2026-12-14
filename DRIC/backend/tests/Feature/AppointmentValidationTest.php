@@ -38,7 +38,7 @@ class AppointmentValidationTest extends TestCase
                 $lengthError = mb_strlen($name) < 3 || mb_strlen($name) > 50;
                 $expected = $lengthError
                     ? ($locale === 'en' ? 'Your name must contain between 3 and 50 characters.' : 'El nombre debe tener entre 3 y 50 caracteres.')
-                    : ($locale === 'en' ? 'Use only letters and spaces in your name, without numbers or special characters.' : 'Usa solo letras y espacios en el nombre, sin números ni caracteres especiales.');
+                    : ($locale === 'en' ? 'Enter a valid name.' : 'Ingresa un nombre válido.');
                 $this->postJson('/api/appointments', $this->payload(compact('locale', 'name')))
                     ->assertUnprocessable()->assertJsonPath('errors.name.0', $expected);
             }
@@ -100,8 +100,45 @@ class AppointmentValidationTest extends TestCase
                 'locale' => $locale, 'email' => 'invalid', 'phone' => '123', 'topic' => 'Unknown',
                 'message' => str_repeat('A', 3001), 'consent' => false,
             ]))->assertUnprocessable()->assertJsonValidationErrors(['email', 'phone', 'topic', 'message', 'consent'])
-                ->assertJsonPath('errors.email.0', $locale === 'en' ? 'Enter a valid email address.' : 'Ingresa un correo electrónico válido.')
+                ->assertJsonPath('errors.email.0', $locale === 'en' ? 'Enter a valid email address.' : 'Ingresa un correo válido.')
                 ->assertJsonPath('errors.message.0', $locale === 'en' ? 'Your request must not exceed 3000 characters.' : 'La consulta no debe superar los 3000 caracteres.');
         }
+    }
+
+    public function test_repeated_sequences_are_rejected_with_plain_messages_before_delivery(): void
+    {
+        Mail::shouldReceive('send')->never();
+        foreach (['es', 'en'] as $locale) {
+            $cases = [
+                ['name', 'Ana--María', $locale === 'en' ? 'Enter a valid name.' : 'Ingresa un nombre válido.'],
+                ['name', "Ana''María", $locale === 'en' ? 'Enter a valid name.' : 'Ingresa un nombre válido.'],
+                ['email', 'visitor--tag@example.test', $locale === 'en' ? 'Enter a valid email address.' : 'Ingresa un correo válido.'],
+                ['email', "visitor''tag@example.test", $locale === 'en' ? 'Enter a valid email address.' : 'Ingresa un correo válido.'],
+                ['phone', '+591 71--234567', $locale === 'en' ? 'Enter a valid phone number.' : 'Ingresa un teléfono válido.'],
+                ['message', 'Consulta -- sobre becas.', $locale === 'en' ? 'Review the text of your request.' : 'Revisa el texto de tu consulta.'],
+                ['message', "Consulta '' sobre becas.", $locale === 'en' ? 'Review the text of your request.' : 'Revisa el texto de tu consulta.'],
+                ['message', "' OR '1' = '1'; --", $locale === 'en' ? 'Review the text of your request.' : 'Revisa el texto de tu consulta.'],
+            ];
+            foreach ($cases as [$field, $value, $expected]) {
+                $this->postJson('/api/appointments', $this->payload(['locale' => $locale, $field => $value]))
+                    ->assertUnprocessable()->assertJsonPath('errors.'.$field.'.0', $expected);
+            }
+            foreach (['', 'visitor.example.test', 'visitor@@example.test', str_repeat('a', 191).'@example.test'] as $email) {
+                $this->postJson('/api/appointments', $this->payload(compact('locale', 'email')))
+                    ->assertUnprocessable()->assertJsonPath('errors.email.0', $locale === 'en' ? 'Enter a valid email address.' : 'Ingresa un correo válido.');
+            }
+        }
+    }
+
+    public function test_custom_email_and_natural_punctuation_are_preserved(): void
+    {
+        Mail::shouldReceive('send')->once()->andReturnUsing(function ($view, $data): void {
+            $this->assertSame('fer+becas@mi-universidad.edu.bo', $data['appointment']['email']);
+            $this->assertSame("¿Puedo consultar el programa 'Becas'? Mi disponibilidad: lunes-viernes, 10:00.", $data['appointment']['message']);
+        });
+        $this->postJson('/api/appointments', $this->payload([
+            'email' => 'fer+becas@mi-universidad.edu.bo',
+            'message' => "¿Puedo consultar el programa 'Becas'? Mi disponibilidad: lunes-viernes, 10:00.",
+        ]))->assertOk();
     }
 }

@@ -239,7 +239,10 @@
             </article>
         </template>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.scholarship-items.detail.edit', $block),
+    ])
 
     <script>
         const opportunityTemplate = document.getElementById('opportunity-template').innerHTML;

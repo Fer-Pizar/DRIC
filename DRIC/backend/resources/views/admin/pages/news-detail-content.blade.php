@@ -226,7 +226,10 @@
         </div>
 
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.news.detail.edit', $news),
+    ])
 
     <script>
         let savedRange = null;

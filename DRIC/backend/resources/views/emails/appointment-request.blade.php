@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>{{ $subjectLine }}</title>
 </head>
-<body style="margin:0; padding:0; background:#f1f5f9; font-family:Arial, Helvetica, sans-serif; color:#0f172a;">
+<body style="margin:0; padding:0; background:#f1f5f9; font-family:Comfortaa, Comfortaa, Comfortaa; color:#0f172a;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f1f5f9; padding:32px 16px;">
         <tr>
             <td align="center">

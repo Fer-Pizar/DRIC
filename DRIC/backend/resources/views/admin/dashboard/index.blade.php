@@ -1134,7 +1134,7 @@
     @endif
 </head>
 <body>
-    @include('admin.dashboard.sidebar')
+    @include('admin.dashboard.sidebar', ['deferLogoutForm' => true])
     <div class="dashboard-workspace">
     <header class="dashboard-topbar">
         <p>Inicio <span aria-hidden="true">/</span> <strong>Panel principal</strong></p>
@@ -2296,6 +2296,16 @@
             });
         });
     </script>
+    <form id="admin-shared-logout-form" method="POST" action="{{ route('admin.logout') }}" hidden>
+        @csrf
+    </form>
     @include('admin.partials.auto-dismiss-messages')
+    @if ($isAdmin)
+        @include('admin.partials.unsaved-changes', [
+            'unsavedFormSelector' => '.site-configuration form',
+            'unsavedSavedUrl' => route('admin.dashboard'),
+            'unsavedSaveTogether' => true,
+        ])
+    @endif
 </body>
 </html>

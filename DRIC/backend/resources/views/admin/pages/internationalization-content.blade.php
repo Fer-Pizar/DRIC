@@ -219,7 +219,10 @@
             </div>
         </form>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell > form',
+        'unsavedSavedUrl' => route('admin.pages.internationalization.edit', $page),
+    ])
 
     <script>
         const cardHistory = new WeakMap();

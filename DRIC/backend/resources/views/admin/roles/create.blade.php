@@ -90,6 +90,9 @@
         </form>
     </div>
     </main>
-    @include('admin.partials.content-end')
+    @include('admin.partials.content-end', [
+        'unsavedFormSelector' => '.admin-content-shell .container > form',
+        'unsavedSavedUrl' => route('admin.roles.index'),
+    ])
 </body>
 </html>
