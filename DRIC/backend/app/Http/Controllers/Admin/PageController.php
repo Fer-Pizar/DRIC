@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StorePageRequest;
-use App\Http\Requests\UpdatePageRequest;
+use App\Http\Requests\Admin\GuidedPageRequest;
+use App\Http\Requests\Admin\UpdatePageRequest;
 use App\Models\Page;
 use App\Support\PagePermissionMap;
+use App\Support\GuidedPageContent;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -31,33 +34,18 @@ class PageController extends Controller
     {
         $this->authorizeAdmin();
 
-        $parentPages = Page::query()
-            ->orderBy('sort_order')
-            ->orderBy('slug')
-            ->get(['id', 'slug']);
-
-        return view('admin.pages.create', compact('parentPages'));
+        return view('admin.pages.guided-editor');
     }
 
-    public function store(StorePageRequest $request): RedirectResponse
+    public function store(GuidedPageRequest $request, GuidedPageContent $content): RedirectResponse
     {
         $this->authorizeAdmin();
 
-        $data = $request->validated();
-
-        $data['created_by'] = $request->user()->id;
-        $data['updated_by'] = $request->user()->id;
-
-        if ($data['status'] !== 'published') {
-            $data['published_at'] = null;
-        } elseif (empty($data['published_at'])) {
-            $data['published_at'] = now();
-        }
-
-        Page::create($data);
+        $page = $content->save($request);
 
         return redirect()
-            ->route('admin.pages.index')
+            ->route('admin.pages.edit', $page)
+            ->with('guided_created', true)
             ->with('success', 'Página creada correctamente.');
     }
 
@@ -69,6 +57,10 @@ class PageController extends Controller
     public function edit(Page $page): View
     {
         $this->authorizePageAccess($page);
+
+        if ($page->page_type === 'guided') {
+            return view('admin.pages.guided-editor', ['page' => $page, 'content' => $page->sections()->where('section_key', 'guided.content')->first()?->settings ?? []]);
+        }
 
         $parentPages = Page::query()
             ->where('id', '!=', $page->id)
@@ -82,6 +74,7 @@ class PageController extends Controller
     public function update(UpdatePageRequest $request, Page $page): RedirectResponse
     {
         $this->authorizePageAccess($page);
+        abort_if($page->page_type === 'guided', 404);
 
         $data = $request->validated();
 
@@ -100,13 +93,40 @@ class PageController extends Controller
             ->with('success', 'Página actualizada correctamente.');
     }
 
-    public function destroy(Page $page): RedirectResponse
+    public function destroy(Request $request, Page $page, GuidedPageContent $content): RedirectResponse
     {
         $this->authorizeAdmin();
+        abort_unless($page->page_type === 'guided', 403, 'Las páginas base del sitio no se pueden eliminar.');
+        $content->delete($page);
+        $listPage = min(max(1, (int) ceil(Page::count() / 15)), max(1, $request->integer('list_page', 1)));
 
         return redirect()
-            ->route('admin.pages.index')
-            ->with('success', 'La eliminación todavía no está habilitada.');
+            ->route('admin.pages.index', ['page' => $listPage])
+            ->with('success', 'Página eliminada correctamente. Ya no está disponible en el sitio público.');
+    }
+
+    public function updatePublication(Request $request, Page $page): RedirectResponse
+    {
+        $this->authorizeAdmin();
+        abort_unless($page->page_type === 'guided', 403);
+        $data = $request->validate(['status' => ['required', Rule::in(['draft', 'published', 'archived'])]], ['status.required' => 'Selecciona el estado de la página.', 'status.in' => 'Selecciona un estado válido.']);
+        $page->update(['status' => $data['status'], 'published_at' => $data['status'] === 'published' ? now() : null, 'updated_by' => $request->user()->id]);
+        $message = match ($data['status']) {
+            'published' => 'Página publicada. Ya está disponible en español e inglés.',
+            'archived' => 'Página archivada. Ya no está disponible en el sitio público.',
+            default => 'Página guardada como borrador. Su contenido se conserva y no está visible al público.',
+        };
+
+        return redirect()->to(route('admin.pages.index', ['page' => max(1, $request->integer('list_page', 1))]).'#page-'.$page->id)->with('success', $message);
+    }
+
+    public function updateGuided(GuidedPageRequest $request, Page $page, GuidedPageContent $content): RedirectResponse
+    {
+        abort_unless($page->page_type === 'guided', 404);
+        $this->authorizePageAccess($page);
+        $content->save($request, $page);
+
+        return redirect()->route('admin.pages.edit', $page)->with('success', 'Página actualizada correctamente.');
     }
 
     private function authorizePageAccess(Page $page): void

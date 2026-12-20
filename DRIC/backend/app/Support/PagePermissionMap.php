@@ -34,6 +34,10 @@ class PagePermissionMap
 
     public static function permissionForPage(Page $page): ?string
     {
+        if ($page->page_type === 'guided') {
+            return $page->sections()->where('section_key', 'guided.content')->first()?->settings['editor_permission'] ?? null;
+        }
+
         return self::pagePermissions()[$page->slug] ?? null;
     }
 
@@ -59,6 +63,10 @@ class PagePermissionMap
             ->keys()
             ->all();
 
-        return $query->whereIn('slug', $allowedSlugs);
+        $permissions = array_values(array_unique(array_values(self::pagePermissions())));
+        $permissions = array_values(array_filter($permissions, fn ($permission) => $user->can($permission)));
+
+        return $query->where(fn ($visible) => $visible->whereIn('slug', $allowedSlugs)
+            ->orWhere(fn ($guided) => $guided->where('page_type', 'guided')->whereHas('sections', fn ($section) => $section->where('section_key', 'guided.content')->whereIn('settings->editor_permission', $permissions))));
     }
 }
