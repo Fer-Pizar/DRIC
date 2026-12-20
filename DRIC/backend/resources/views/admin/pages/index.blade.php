@@ -12,6 +12,7 @@
         'content' => 'Contenido',
         'legal' => 'Legal',
         'mobility_catalog' => 'Catalogo de movilidad',
+        'guided' => 'Página guiada',
     ];
 
     $contentRoutes = [
@@ -41,6 +42,9 @@
     ];
 
     $contentLink = function ($page) use ($contentRoutes, $specialContentRoutes) {
+        if ($page->page_type === 'guided') {
+            return [route('admin.pages.edit', $page), 'Editar página y contenido'];
+        }
         if (isset($specialContentRoutes[$page->slug])) {
             return $specialContentRoutes[$page->slug];
         }
@@ -500,7 +504,7 @@
                                 $statusClass = 'status-'.$page->status;
                             @endphp
 
-                            <article class="page-card">
+                            <article class="page-card" id="page-{{ $page->id }}">
                                 <div class="card-top">
                                     <div>
                                         <span class="page-id">ID {{ $page->id }} · Orden {{ $page->sort_order }}</span>
@@ -521,9 +525,32 @@
                                     </div>
                                 </div>
 
+                                @if($isAdmin && $page->page_type === 'guided')
+                                    <form action="{{ route('admin.pages.publication.update', $page) }}" method="POST" class="page-publication-form">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="list_page" value="{{ $pages->currentPage() }}">
+                                        <label for="publication-{{ $page->id }}">Estado de la página</label>
+                                        <div class="page-publication-controls">
+                                            <select name="status" id="publication-{{ $page->id }}" aria-describedby="publication-help-{{ $page->id }}" data-clean-select>
+                                                @foreach($statusLabels as $status => $label)<option value="{{ $status }}" @selected($page->status === $status)>{{ $label }}</option>@endforeach
+                                            </select>
+                                            <button type="submit" class="btn btn-save-status">Guardar estado</button>
+                                        </div>
+                                        <small id="publication-help-{{ $page->id }}">Publicado: visible de inmediato en español e inglés. Borrador o archivado: oculto al público.</small>
+                                    </form>
+                                @endif
                                 <div class="actions">
                                     @if ($link)
                                         <a href="{{ $link[0] }}" class="btn btn-content">{{ $link[1] }}</a>
+                                    @endif
+                                    @if($isAdmin && $page->page_type === 'guided')
+                                        <form method="POST" action="{{ route('admin.pages.destroy', $page) }}" class="page-delete-form" data-delete-page data-page-title="{{ $pageTitle($page) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <input type="hidden" name="list_page" value="{{ $pages->currentPage() }}">
+                                            <button class="btn btn-page-delete" type="submit" aria-label="Eliminar {{ $pageTitle($page) }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7M14 10v7"/></svg>Eliminar</button>
+                                        </form>
                                     @endif
                                 </div>
                             </article>
@@ -543,5 +570,7 @@
     </main>
     </div>
     @include('admin.partials.auto-dismiss-messages')
+    @if($isAdmin) @include('admin.pages.delete-dialog') @endif
+    @include('admin.partials.clean-select')
 </body>
 </html>

@@ -16,6 +16,24 @@
         -webkit-font-smoothing: antialiased;
     }
 
+    .admin-content-view .preview, .site-configuration .preview,
+    .media-editor-modal .media-editor-stage, .admin-content-view .crop-frame,
+    .admin-profile-view .profile-content .crop-stage, .site-configuration .footer-preview-logo {
+        background: linear-gradient(145deg, #fff 0%, #f8fafc 65%, #eef3f8 100%);
+        border-color: #dfe7ef;
+    }
+    .admin-content-view .preview .preview-empty, .site-configuration .preview .preview-empty {
+        color: #64748b;
+    }
+    .admin-content-view .preview .preview-ruler, .site-configuration .preview .preview-ruler {
+        background: #fffffff0;
+        border: 1px solid #dfe7ef;
+        color: #52677d;
+    }
+    .admin-content-view .preview .preview-ruler::before, .site-configuration .preview .preview-ruler::before {
+        background: repeating-linear-gradient(90deg, #7b8fa3 0 1px, transparent 1px 7px);
+    }
+
     button, input, textarea { font-family: inherit; }
     a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible { outline: 3px solid #5ca6e9; outline-offset: 4px; }

@@ -7,7 +7,7 @@
     .admin-profile-view .profile-content .panel,
     .admin-profile-view .profile-content .form-card { align-self: stretch; min-width: 0; padding: 28px; border: 1px solid #e3e8ef; border-radius: 22px; background: #fff; box-shadow: 0 3px 8px #17203303; }
     .admin-profile-view .profile-content .form-card { display: flex; flex-direction: column; gap: 26px; }
-    .admin-profile-view .profile-content .avatar { border-color: #f3f6fa; border-radius: 32px; background: #184570; box-shadow: none; }
+    .admin-profile-view .profile-content .avatar { border-color: #e7edf3; border-radius: 32px; background: linear-gradient(145deg, #fff, #eef3f8); color: #70859a; box-shadow: none; }
     .admin-profile-view .profile-content .panel h2 { color: #405b76; font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
     .admin-profile-view .profile-content .panel p { color: #738093; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
     .admin-profile-view .profile-content .role-pill { border: 1px solid #dce8e3; background: #f1f7f4; color: #52786a; font-size: 10px; font-weight: 550; letter-spacing: 0.04em; }

@@ -107,6 +107,7 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
 
   try {
     const response = await fetch(`${apiBaseUrl}/site-settings`, {
+      cache: "no-store",
       headers: {
         Accept: "application/json",
       },

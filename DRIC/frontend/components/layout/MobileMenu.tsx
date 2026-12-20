@@ -42,9 +42,9 @@ export default function MobileMenu({ open, onClose, logoSrc, menuSettings }: Mob
   if (!open) return null;
 
   return (
-    <div className="dric-mobile-menu fixed inset-0 z-[999] h-dvh overflow-y-auto text-white backdrop-blur-2xl xl:overflow-hidden">
+    <div className="dric-mobile-menu fixed inset-0 z-[999] h-dvh overflow-y-auto text-white backdrop-blur-2xl">
 
-      <div className="relative mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-5 py-5 sm:px-7 md:px-10 xl:h-dvh xl:min-h-0">
+      <div className="relative mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-5 py-5 sm:px-7 md:px-10">
         <div className="dric-mobile-menu-header flex items-center justify-between gap-4 pb-5">
           <Link href={`/${locale}/inicio`} onClick={onClose} className="flex min-w-0 items-center gap-3 no-underline sm:gap-4">
             <div className="dric-mobile-menu-logo relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray p-0.5 shadow-2xl shadow-cyan-400/10 sm:h-14 sm:w-14">
@@ -106,7 +106,7 @@ export default function MobileMenu({ open, onClose, logoSrc, menuSettings }: Mob
           </nav>
         </div>
 
-        <div className="dric-mobile-menu-footer pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-white/35 sm:text-xs xl:absolute xl:bottom-5 xl:left-10 xl:z-10 xl:pb-0">
+        <div className="dric-mobile-menu-footer pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-white/35 sm:text-xs">
           {menu.footer}
         </div>
       </div>

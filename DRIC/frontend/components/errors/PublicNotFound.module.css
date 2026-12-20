@@ -38,7 +38,6 @@
 .illustration { display: grid; flex: 1; place-items: center; min-width: 0; padding: 10px 0; }
 .robot { width: min(340px, 100%); height: auto; max-height: 360px; object-fit: contain; filter: drop-shadow(0 12px 24px #071c2c25); }
 .content { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 54px 48px; }
-.status { display: grid; place-items: center; align-self: flex-start; min-width: 46px; height: 46px; margin-bottom: 24px; padding: 8px; border: 1px solid #dce5ee; border-radius: 13px; background: #f5f8fc; color: #285176; font-size: 13px; font-weight: 600; }
 .title { margin: 0; color: #202f41; font-size: clamp(30px, 2.8vw, 38px); font-weight: 600; line-height: 1.15; letter-spacing: -0.045em; text-wrap: balance; }
 .message { margin: 22px 0 0; color: #738093; font-size: 14px; font-weight: 400; line-height: 1.8; }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
@@ -53,7 +52,6 @@
 :global(html[data-theme="dark"]) .card { border-color: #26384a; background: #111e2d; box-shadow: 0 24px 80px #00000020; }
 :global(html[data-theme="dark"]) .title { color: #e6edf5; }
 :global(html[data-theme="dark"]) .message { color: #a4b5c6; }
-:global(html[data-theme="dark"]) .status { border-color: #31465b; background: #192b3d; color: #b6cddd; }
 :global(html[data-theme="dark"]) .button { border-color: #31465b; background: #192b3d; color: #bed0de; }
 :global(html[data-theme="dark"]) .button:hover { background: #22394f; }
 :global(html[data-theme="dark"]) .primary { border-color: #2b5a80; background: #184570; color: #fff; }
@@ -75,7 +73,6 @@
   .robot { width: min(200px, 100%); max-height: 180px; }
   .content { padding: 30px 26px 32px; }
   .title { font-size: 30px; }
-  .status { margin-bottom: 20px; }
   .message { margin-top: 18px; }
   .actions { margin-top: 24px; }
 }

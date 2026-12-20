@@ -47,7 +47,7 @@
         </div>
 
         <div class="notice">
-            Los permisos del sistema no se eliminan porque el panel los usa. Se puede crear permisos personalizados y asignarlos a roles especiales.
+            Los permisos del sistema no pueden ser eliminados porque el panel los usa. Se puede asignar permisos a roles especiales.
         </div>
 
         @if (session('success'))

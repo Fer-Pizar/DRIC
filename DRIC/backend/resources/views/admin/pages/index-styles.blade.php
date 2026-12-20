@@ -32,6 +32,29 @@
     .admin-pages-view .meta span { margin-bottom: 6px; color: #91a0b0; font-size: 9px; font-weight: 550; letter-spacing: 0.06em; }
     .admin-pages-view .meta strong { color: #5e7185; font-size: 11px; font-weight: 500; line-height: 1.6; }
     .admin-pages-view .actions { padding-top: 22px; }
+    .admin-pages-view .page-card { scroll-margin-top: 100px; }
+    .admin-pages-view .actions:has(.page-delete-form) { flex-wrap: wrap; }
+    .admin-pages-view .actions:has(.page-delete-form) .btn-content { flex: 1 1 160px; width: auto; min-width: 0; }
+    .admin-pages-view .page-delete-form { display: flex; margin: 0; }
+    .admin-pages-view .btn-page-delete { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #efd9df; border-radius: 11px; background: #fff3f5; color: #ac4b60; font: inherit; font-size: 12px; font-weight: 550; padding: 11px 14px; box-shadow: none; cursor: pointer; }
+    .admin-pages-view .btn-page-delete:hover { background: #fae7ec; border-color: #e1b5c0; color: #923a4d; box-shadow: none; }
+    .admin-pages-view .page-publication-form { display: grid; gap: 9px; margin: 20px 0 0; padding: 16px; border: 1px solid #e3eaf2; border-radius: 13px; background: #f9fbfd; }
+    .admin-pages-view .page-publication-form label { color: #647c93; font-size: 12px; font-weight: 550; }
+    .admin-pages-view .page-publication-controls { display: flex; flex-wrap: wrap; gap: 9px; }
+    .admin-pages-view .page-publication-controls select { flex: 1 1 100px; min-width: 0; padding: 10px 12px; border: 1px solid #dce5ef; border-radius: 9px; background: #fff; color: #46627c; font: inherit; font-size: 12px; }
+    .admin-pages-view .btn-save-status { padding: 10px 12px; border: 1px solid #d9e5f0; border-radius: 9px; background: #ecf3fa; color: #345f84; font-size: 12px; cursor: pointer; }
+    .admin-pages-view .page-publication-form small { color: #8292a4; font-size: 11px; line-height: 1.7; }
+    .page-delete-dialog { width: min(480px, calc(100% - 32px)); padding: 32px; border: 1px solid #e1e7ee; border-radius: 25px; background: #fff; color: #253c52; box-shadow: 0 30px 100px #102b4540; }
+    .page-delete-dialog::backdrop { background: #11263c66; backdrop-filter: blur(8px); }
+    .page-delete-mark { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 22px; border: 1px solid #f0dfe4; border-radius: 17px; background: #fff3f6; color: #b15a6e; }
+    .page-delete-kicker { margin: 0 0 10px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8c9aaa; }
+    .page-delete-dialog h2 { margin: 0 0 16px; font-size: 25px; font-weight: 600; line-height: 1.25; letter-spacing: -.035em; }
+    .page-delete-dialog #page-delete-description { margin: 0; color: #74869a; font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; }
+    .page-delete-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 28px; }
+    .page-delete-dialog-actions .btn { flex: 1 1 140px; padding: 12px 16px; border: 1px solid #dfe6ee; border-radius: 11px; background: #f6f9fc; color: #587087; font: inherit; font-size: 13px; cursor: pointer; }
+    .page-delete-dialog-actions .btn-page-delete { border-color: #a84c60; background: #a84c60; color: #fff; }
+    .page-delete-dialog-actions .btn-page-delete:hover { border-color: #923a4d; background: #923a4d; color: #fff; }
+    .page-delete-dialog button:focus-visible, .page-publication-form :focus-visible { outline: 2px solid #87aaca; outline-offset: 3px; }
     .admin-pages-view .btn-content { gap: 12px; width: 100%; border-color: #e2eaf3; background: #f0f5fa; color: #285176; }
     .admin-pages-view .btn-content::after { font-size: 15px; content: "↗"; }
     .admin-pages-view .btn-content:hover { border-color: #c3d6e8; background: #e6eff8; color: #153b5e; }

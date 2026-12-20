@@ -83,7 +83,9 @@ Route::get('pages/{page}/national-foreign-info-content', [NationalForeignInfoCon
 Route::put('pages/{page}/national-foreign-info-content', [NationalForeignInfoContentController::class, 'update'])->name('pages.national-foreign-info.update');
 Route::get('pages/{page}/internationalization-content', [InternationalizationContentController::class, 'edit'])->name('pages.internationalization.edit');
 Route::put('pages/{page}/internationalization-content', [InternationalizationContentController::class, 'update'])->name('pages.internationalization.update');
-Route::resource('pages', PageController::class)->except(['show', 'destroy']);
+Route::put('pages/{page}/guided-content', [PageController::class, 'updateGuided'])->name('pages.guided.update');
+Route::patch('pages/{page}/publication', [PageController::class, 'updatePublication'])->name('pages.publication.update');
+Route::resource('pages', PageController::class)->except(['show']);
 Route::resource('roles', RoleController::class)->except(['show']);
 Route::resource('permissions', PermissionController::class)->only(['index', 'create', 'store', 'destroy']);
 Route::resource('users', UserController::class)->except(['show']);

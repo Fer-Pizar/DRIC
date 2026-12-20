@@ -54,7 +54,6 @@ export default function PublicNotFound() {
         </div>
 
         <div className={styles.content}>
-          <span className={styles.status}>404</span>
           <h1 id="public-error-title" className={styles.title}>
             {copy.title}
           </h1>

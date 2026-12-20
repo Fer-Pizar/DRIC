@@ -16,6 +16,7 @@ class PublicPageController extends Controller
         $page = Page::query()
             ->where('slug', $slug)
             ->where('status', 'published')
+            ->where(fn ($query) => $query->where('page_type', '!=', 'guided')->orWhere(fn ($guided) => $guided->whereNull('published_at')->orWhere('published_at', '<=', now())))
             ->with([
                 'translations.language',
                 'seo',
