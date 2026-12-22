@@ -35,7 +35,7 @@ class GuidedPageRequest extends FormRequest
             'original_published_at' => ['nullable', 'date'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'show_in_menu' => ['required', 'boolean'],
-            'editor_permission' => ['nullable', Rule::in(array_values(PagePermissionMap::pagePermissions()))],
+            'editor_permission' => ['nullable', Rule::in(array_keys(PagePermissionMap::editablePermissions()))],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::maximumUploadKilobytes()],
             'remove_hero' => ['nullable', 'boolean'],
             'cards' => ['nullable', 'array', 'max:12'],

@@ -42,6 +42,7 @@
         <div class="header">
             <h1>Permisos</h1>
             <div class="header-actions">
+                @if(auth()->user()->hasRole('Admin'))<a href="{{ route('admin.permissions.create') }}" class="btn btn-primary">Crear permiso</a>@endif
                 <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">Volver panel</a>
             </div>
         </div>
@@ -53,6 +54,7 @@
         @if (session('success'))
             <div class="alert">{{ session('success') }}</div>
         @endif
+        @if(session('error'))<div class="notice" role="alert">{{ session('error') }}</div>@endif
 
         <div class="table-wrap">
             <table>

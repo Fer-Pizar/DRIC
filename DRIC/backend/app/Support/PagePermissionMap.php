@@ -5,9 +5,18 @@ namespace App\Support;
 use App\Models\Page;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Spatie\Permission\Models\Permission;
 
 class PagePermissionMap
 {
+    public static function editablePermissions(): array
+    {
+        $labels = AdminPermissionCatalog::flatPermissions();
+
+        return Permission::query()->where('guard_name', 'web')->where('name', 'like', 'editar.%')->orderBy('name')->pluck('name')
+            ->mapWithKeys(fn ($name) => [$name => $labels[$name] ?? 'Editar '.str($name)->after('editar.')->replace(['_', '-', '.'], ' ')->title()])->all();
+    }
+
     public static function pagePermissions(): array
     {
         return [
@@ -63,8 +72,7 @@ class PagePermissionMap
             ->keys()
             ->all();
 
-        $permissions = array_values(array_unique(array_values(self::pagePermissions())));
-        $permissions = array_values(array_filter($permissions, fn ($permission) => $user->can($permission)));
+        $permissions = $user->getAllPermissions()->where('guard_name', 'web')->pluck('name')->all();
 
         return $query->where(fn ($visible) => $visible->whereIn('slug', $allowedSlugs)
             ->orWhere(fn ($guided) => $guided->where('page_type', 'guided')->whereHas('sections', fn ($section) => $section->where('section_key', 'guided.content')->whereIn('settings->editor_permission', $permissions))));
