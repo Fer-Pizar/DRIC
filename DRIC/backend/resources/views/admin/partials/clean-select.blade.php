@@ -5,6 +5,7 @@
     .admin-clean-select .admin-clean-select-button[aria-expanded="true"] { border-color: #8eacc7; box-shadow: 0 0 0 3px #1845700c; }
     .admin-clean-select .admin-clean-select-button:focus-visible { outline: 2px solid #91b1cc; outline-offset: 3px; }
     .admin-clean-select-value { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .admin-clean-select-value > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .admin-clean-select-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #94a3b1; }
     .admin-clean-select-dot[data-value="published"] { background: #6da28b; }
     .admin-clean-select-dot[data-value="draft"] { background: #c3a05e; }
@@ -12,7 +13,7 @@
     .admin-clean-select-chevron { flex: 0 0 15px; transition: transform .15s ease; }
     [aria-expanded="true"] .admin-clean-select-chevron { transform: rotate(180deg); }
     .admin-clean-select-menu { position: fixed; z-index: 1200; box-sizing: border-box; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; list-style: none; border: 1px solid #dfe7ef; border-radius: 14px; background: #fffffffa; color: #48647e; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; box-shadow: 0 16px 45px #17334f1c, 0 3px 10px #17334f08; backdrop-filter: blur(18px); }
-    .admin-clean-select-menu [role="option"] { display: flex; align-items: center; gap: 9px; min-height: 41px; padding: 10px 11px; border-radius: 9px; font-size: 13px; line-height: 1.5; cursor: pointer; }
+    .admin-clean-select-menu [role="option"] { display: flex; align-items: center; gap: 9px; min-height: 41px; padding: 10px 11px; border-radius: 9px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; cursor: pointer; }
     .admin-clean-select-menu [role="option"].is-highlighted { background: #f0f5fa; color: #234d73; }
     .admin-clean-select-menu [role="option"][aria-selected="true"] { font-weight: 600; color: #285575; }
     .admin-clean-select-check { margin-left: auto; color: #5b83a5; font-size: 14px; }
@@ -61,7 +62,7 @@
                 labelId = caption.id;
             }
             button.setAttribute('aria-labelledby', labelId + ' ' + value.id);
-        } else button.setAttribute('aria-label', select.getAttribute('aria-label') || 'Seleccionar estado');
+        } else button.setAttribute('aria-label', select.getAttribute('aria-label') || 'Seleccionar opción');
         select.hidden = true;
         select.tabIndex = -1;
         select.setAttribute('aria-hidden', 'true');
@@ -69,7 +70,7 @@
         menu.id = id + '-list';
         menu.className = 'admin-clean-select-menu';
         menu.setAttribute('role', 'listbox');
-        menu.setAttribute('aria-label', 'Estado de la página');
+        menu.setAttribute('aria-label', label ? [...label.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent.trim()).join(' ') || 'Opciones' : 'Opciones');
         menu.hidden = true;
         document.body.append(menu);
         const options = [...select.options];
